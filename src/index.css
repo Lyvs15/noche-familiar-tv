@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0f172a;
+}
+
+/* Botones grandes y sin zoom accidental al tocar rápido en celulares */
+button, a {
+  touch-action: manipulation;
+}
