@@ -35,9 +35,9 @@ function puntosDestapados(estado) {
 // alternando y paredes naranjas, como el programa original.
 function TableroMarco({ children }) {
   return (
-    <div className="relative max-w-5xl mx-auto rounded-t-[10rem] rounded-b-[28px] px-6 pt-7 pb-5 text-center shadow-2xl border-4 border-amber-400/70"
+    <div className="relative overflow-hidden max-w-5xl mx-auto rounded-t-[10rem] rounded-b-[28px] px-6 pt-7 pb-5 text-center shadow-2xl border-4 border-amber-400/70"
       style={{ background: 'linear-gradient(180deg,#F57C00 0%,#E65100 34%,#0D47A1 34.5%,#082A6B 100%)' }}>
-      <div className="absolute top-3 left-0 right-0 flex justify-center gap-3 px-10" aria-hidden="true">
+      <div className="absolute top-3 left-0 right-0 flex justify-center gap-2 sm:gap-3 px-6 sm:px-10" aria-hidden="true">
         {Array.from({ length: 15 }).map((_, i) => <span key={i} className="foco" />)}
       </div>
       <div className="mt-4">{children}</div>

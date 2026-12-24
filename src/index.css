@@ -7,6 +7,7 @@ html {
 }
 
 body {
+  overflow-x: hidden;
   font-family: 'Roboto Flex', 'Google Sans', system-ui, Roboto, sans-serif;
   background-color: #141218;
   color: #e6e0e9;
@@ -53,6 +54,8 @@ button, a {
 
 /* Marquesina de focos del tablero tipo concurso de TV */
 .foco {
+  flex: 0 1 14px;
+  min-width: 6px;
   width: 14px;
   height: 14px;
   border-radius: 999px;
