@@ -7,11 +7,65 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background-color: #0f172a;
+  font-family: 'Roboto Flex', 'Google Sans', system-ui, Roboto, sans-serif;
+  background-color: #141218;
+  color: #e6e0e9;
+  font-variation-settings: 'opsz' 24;
 }
 
-/* Botones grandes y sin zoom accidental al tocar rápido en celulares */
 button, a {
   touch-action: manipulation;
+}
+
+/* Titulares enfatizados Material 3 Expressive: peso alto, tracking cerrado */
+.display {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 80, 'wght' 900;
+}
+.headline {
+  font-weight: 850;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 48, 'wght' 850;
+}
+
+.material-symbols-rounded {
+  font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 40;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* Formas expresivas (cookie / blob) de la librería de formas de Google */
+.shape-cookie { border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; }
+.shape-blob { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+.shape-arch { border-radius: 999px 999px 28px 28px; }
+
+/* Fondo con formas tonales, estilo Material You */
+.fondo-expresivo {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60rem 40rem at 110% -10%, rgba(79, 55, 139, 0.55), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 110%, rgba(99, 59, 72, 0.45), transparent 60%),
+    radial-gradient(36rem 28rem at 85% 100%, rgba(0, 105, 92, 0.28), transparent 60%),
+    #141218;
+}
+
+/* Marquesina de focos del tablero tipo concurso de TV */
+.foco {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff7cc, #ffd54f 55%, #ff8f00);
+  box-shadow: 0 0 12px 3px rgba(255, 193, 7, 0.75);
+  animation: bulb 1s steps(1) infinite;
+}
+.foco:nth-child(even) { animation-delay: 0.5s; }
+
+/* Carta secreta del Impostor: se revela manteniendo presionado */
+.carta-secreta {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }

@@ -4,19 +4,21 @@ import {
   suscribirSala, crearSala, actualizarSala, leerSala, salaNueva,
   codigoAleatorio, listaJugadores, firebaseListo,
 } from '../lib/store.js';
-import { Marcador, btnPrimario, btnSecundario } from '../lib/ui.jsx';
+import { Marcador, btnPrimario, btnSecundario, Icono } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
 import { obtenerApiKey, guardarApiKey, generarConGemini } from '../lib/gemini.js';
 import { PictionaryTV } from '../games/Pictionary.jsx';
 import { ConocemosTV } from '../games/Conocemos.jsx';
 import { MillonarioTV } from '../games/Millonario.jsx';
 import { MexicanosTV } from '../games/Mexicanos.jsx';
+import { ImpostorTV } from '../games/Impostor.jsx';
 
 const JUEGOS = [
-  { id: 'pictionary', nombre: '✏️ Pictionary en TV' },
-  { id: 'conocemos', nombre: '💬 ¿Qué Tanto Nos Conocemos?' },
-  { id: 'millonario', nombre: '💰 Millonario Familiar' },
-  { id: 'mexicanos', nombre: '🇲🇽 100 Mexicanos Dijeron' },
+  { id: 'pictionary', nombre: 'Pictionary', icono: 'draw', emoji: '✏️' },
+  { id: 'conocemos', nombre: '¿Qué Tanto Nos Conocemos?', icono: 'forum', emoji: '💬' },
+  { id: 'millonario', nombre: 'Millonario', icono: 'payments', emoji: '💰' },
+  { id: 'mexicanos', nombre: '100 Mexicanos Dijeron', icono: 'live_tv', emoji: '🇲🇽' },
+  { id: 'impostor', nombre: 'El Impostor', icono: 'theater_comedy', emoji: '🕵️' },
 ];
 
 function PanelGemini() {
@@ -47,7 +49,7 @@ function PanelGemini() {
       <div className="flex flex-wrap gap-3 mb-3">
         <select value={juego} onChange={(e) => setJuego(e.target.value)}
           className="rounded-xl p-3 text-xl text-slate-900">
-          {JUEGOS.map((j) => <option key={j.id} value={j.id}>{j.nombre}</option>)}
+          {JUEGOS.map((j) => <option key={j.id} value={j.id}>{j.emoji} {j.nombre}</option>)}
         </select>
         <input value={tema} onChange={(e) => setTema(e.target.value)}
           placeholder="Tema (opcional): Navidad, fútbol, años 80…"
@@ -116,7 +118,7 @@ export default function TV() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-indigo-950 to-slate-900 text-white p-4 sm:p-6">
+    <div className="fondo-expresivo min-h-screen text-m3-onSurface p-4 sm:p-6">
       {!firebaseListo && (
         <div className="bg-amber-400 text-slate-900 rounded-2xl p-4 text-xl font-bold mb-4">
           ⚠️ Modo demostración local: aún no pegas tus credenciales de Firebase en
@@ -126,7 +128,12 @@ export default function TV() {
       )}
 
       <header className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h1 className="text-4xl sm:text-5xl font-black">🎲 Noche Familiar TV</h1>
+        <h1 className="display text-4xl sm:text-6xl flex items-center gap-3">
+          <span className="shape-cookie bg-m3-primaryContainer text-m3-onPrimaryContainer w-16 h-16 sm:w-20 sm:h-20 grid place-items-center animate-floaty">
+            <Icono nombre="casino" className="text-5xl sm:text-6xl" />
+          </span>
+          Noche Familiar <span className="text-m3-primary">TV</span>
+        </h1>
         <div className="flex gap-2">
           <button className={btnSecundario} onClick={() => sonido('fanfarria')}>🔊 Probar sonido</button>
           <button className={btnSecundario}
@@ -147,27 +154,27 @@ export default function TV() {
 
       <div className="grid lg:grid-cols-[340px_1fr] gap-5 items-start">
         <aside className="space-y-4">
-          <div className="bg-white text-slate-900 rounded-3xl p-4 text-center">
+          <div className="bg-m3-onSurface text-m3-surface rounded-[28px] p-5 text-center shadow-xl">
             <p className="text-2xl font-bold">Escanea para unirte</p>
             <div className="flex justify-center my-2">
               <QRCodeSVG value={enlaceUnion} size={240} />
             </div>
-            <p className="text-5xl font-black tracking-[0.3em]">{code}</p>
+            <p className="display text-6xl tracking-[0.25em]">{code}</p>
             <a href={enlaceWhatsApp} target="_blank" rel="noreferrer"
-              className="block mt-3 bg-green-500 text-white text-2xl font-bold rounded-2xl py-3 px-4">
+              className="block mt-3 bg-[#1FA855] text-white text-2xl font-extrabold rounded-full py-3 px-4 active:scale-95 transition">
               💬 Compartir por WhatsApp
             </a>
           </div>
 
-          <div className="bg-slate-800/90 rounded-3xl p-4">
-            <h3 className="text-2xl font-extrabold mb-2">👥 Jugadores ({jugadores.length})</h3>
+          <div className="bg-m3-surfaceContainer rounded-[28px] p-5">
+            <h3 className="headline text-2xl mb-3 flex items-center gap-2"><Icono nombre="group" className="text-3xl text-m3-primary" /> Jugadores ({jugadores.length})</h3>
             <ul className="text-xl space-y-1 mb-3">
               {jugadores.map((j) => (
                 <li key={j.id}>
                   {sala.modo === 'equipos' ? (j.equipo === 'A' ? '🔵' : '🔴') : '⭐'} {j.nombre}
                 </li>
               ))}
-              {!jugadores.length && <li className="text-slate-300">Nadie todavía. ¡Escaneen el QR!</li>}
+              {!jugadores.length && <li className="text-m3-onSurfaceVariant">Nadie todavía. ¡Escaneen el QR!</li>}
             </ul>
             <button className={`${btnSecundario} w-full !text-xl`}
               onClick={() => actualizarSala(code, {
@@ -181,22 +188,25 @@ export default function TV() {
         </aside>
 
         <main>
-          <nav className="grid sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-5">
+          <nav className="flex flex-wrap gap-2.5 mb-5">
             {JUEGOS.map((j) => (
               <button key={j.id} onClick={() => cambiarJuego(j.id)}
-                className={`min-h-[72px] rounded-2xl text-2xl font-black px-4 py-3 shadow-lg active:scale-95 touch-manipulation ${
-                  sala.juego === j.id ? 'bg-amber-400 text-slate-900' : 'bg-slate-700 text-white'}`}>
-                {j.nombre}
+                className={`min-h-[68px] rounded-full text-2xl font-extrabold tracking-tight px-6 py-3 shadow-lg active:scale-95 hover:scale-[1.03] transition-transform duration-300 [transition-timing-function:cubic-bezier(.34,1.56,.64,1)] touch-manipulation flex items-center gap-2 ${
+                  sala.juego === j.id
+                    ? 'bg-m3-primary text-m3-onPrimary'
+                    : 'bg-m3-surfaceContainerHigh text-m3-onSurface'}`}>
+                <Icono nombre={j.icono} className="text-4xl" />
+                {j.emoji} {j.nombre}
               </button>
             ))}
           </nav>
 
-          <section className="bg-slate-800/60 rounded-3xl p-5 min-h-[420px]">
+          <section className="bg-m3-surfaceContainer/80 backdrop-blur rounded-[32px] p-5 sm:p-7 min-h-[420px] shadow-xl">
             {sala.juego === 'lobby' && (
               <div className="text-center py-10">
-                <p className="text-6xl mb-4">🍿</p>
-                <h2 className="text-5xl font-black mb-3">¡Bienvenidos a la Noche Familiar!</h2>
-                <p className="text-3xl text-slate-200">
+                <div className="shape-blob bg-m3-tertiaryContainer w-36 h-36 mx-auto grid place-items-center text-7xl mb-5 animate-floaty">🍿</div>
+                <h2 className="display text-6xl mb-3">¡Bienvenidos a la Noche Familiar!</h2>
+                <p className="text-3xl text-m3-onSurfaceVariant max-w-3xl mx-auto">
                   Escaneen el código QR con su celular, escriban su nombre,
                   elijan equipo y la TV elige el primer juego. Sin instalar nada.
                 </p>
@@ -206,6 +216,7 @@ export default function TV() {
             {sala.juego === 'conocemos' && <ConocemosTV code={code} sala={sala} />}
             {sala.juego === 'millonario' && <MillonarioTV code={code} sala={sala} />}
             {sala.juego === 'mexicanos' && <MexicanosTV code={code} sala={sala} />}
+            {sala.juego === 'impostor' && <ImpostorTV code={code} sala={sala} />}
           </section>
 
           <div className="text-center mt-5">

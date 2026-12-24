@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { actualizarSala, sumarPuntosEquipo, listaJugadores, marcaServidor } from '../lib/store.js';
 import { mexicanos as banco } from '../data/bank.js';
 import { contenidoGenerado, elegirSinRepetir } from '../lib/gemini.js';
-import { btnPrimario, btnSecundario, btnRojo, Esperando } from '../lib/ui.jsx';
+import { btnPrimario, btnSecundario, btnRojo, Icono, Esperando } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
 
 async function nuevaRonda(code, sala) {
@@ -30,6 +30,21 @@ function puntosDestapados(estado) {
     (suma, r, i) => suma + (estado.destapadas?.[i] ? r.puntos : 0), 0);
 }
 
+
+// Marco del tablero estilo set de concurso: arco azul, focos de marquesina
+// alternando y paredes naranjas, como el programa original.
+function TableroMarco({ children }) {
+  return (
+    <div className="relative max-w-5xl mx-auto rounded-t-[10rem] rounded-b-[28px] px-6 pt-7 pb-5 text-center shadow-2xl border-4 border-amber-400/70"
+      style={{ background: 'linear-gradient(180deg,#F57C00 0%,#E65100 34%,#0D47A1 34.5%,#082A6B 100%)' }}>
+      <div className="absolute top-3 left-0 right-0 flex justify-center gap-3 px-10" aria-hidden="true">
+        {Array.from({ length: 15 }).map((_, i) => <span key={i} className="foco" />)}
+      </div>
+      <div className="mt-4">{children}</div>
+    </div>
+  );
+}
+
 export function MexicanosTV({ code, sala }) {
   const estado = sala.estado || {};
   const jugadores = listaJugadores(sala);
@@ -47,8 +62,16 @@ export function MexicanosTV({ code, sala }) {
 
   if (!estado.fase) {
     return (
-      <div className="text-center text-white">
-        <h2 className="text-5xl font-black mb-4">🇲🇽 100 Mexicanos Dijeron</h2>
+      <div className="text-center text-white animate-rise">
+        <TableroMarco>
+          <p className="display text-6xl sm:text-7xl leading-none">
+            <span className="text-amber-300">100</span>{' '}
+            <span className="text-white">MEXICANOS</span>{' '}
+            <span className="text-pink-400">DIJERON</span>
+          </p>
+          <p className="text-2xl text-blue-100 font-bold mt-2">El juego favorito de la familia mexicana</p>
+        </TableroMarco>
+        <h2 className="sr-only">100 Mexicanos Dijeron</h2>
         <p className="text-2xl mb-6 max-w-3xl mx-auto">
           Equipo A contra Equipo B. Un celular puede marcarse como <strong>Moderador</strong> para
           destapar respuestas y marcar strikes, o activa el tablero interactivo y toca los paneles
@@ -84,11 +107,35 @@ export function MexicanosTV({ code, sala }) {
 
   return (
     <div className="w-full text-white">
-      <h2 className="text-5xl font-black text-center mb-2 animate-pop">{estado.pregunta}</h2>
-      <p className="text-center text-3xl mb-4">
-        Puntos en el tablero: <strong className="text-amber-300">{puntos}</strong>
-        {estado.turnoEquipo && <> · Turno: <strong>{estado.turnoEquipo === 'A' ? '🔵 Equipo A' : '🔴 Equipo B'}</strong></>}
-      </p>
+      <TableroMarco>
+        <p className="display text-4xl sm:text-5xl leading-none">
+          <span className="text-amber-300">100</span>{' '}
+          <span className="text-white">MEXICANOS</span>{' '}
+          <span className="text-pink-400">DIJERON</span>
+        </p>
+      </TableroMarco>
+
+      <div className="flex items-stretch justify-center gap-3 max-w-5xl mx-auto mt-4">
+        <div className="hidden md:grid place-items-center bg-[#0B57D0] rounded-[24px] px-4 text-center shadow-xl">
+          <div>
+            <p className="font-bold text-blue-100">Equipo A</p>
+            <p className="display text-5xl">{sala.marcadorEquipos?.A || 0}</p>
+          </div>
+        </div>
+        <div className="flex-1 bg-gradient-to-b from-[#123B8F] to-[#0A2463] border-4 border-amber-400/80 rounded-[28px] px-5 py-4 shadow-2xl">
+          <h2 className="headline text-4xl sm:text-5xl text-center animate-pop">{estado.pregunta}</h2>
+          <p className="text-center text-2xl mt-2 text-blue-100">
+            Puntos en el tablero: <strong className="text-amber-300 text-3xl">{puntos}</strong>
+            {estado.turnoEquipo && <> · Turno: <strong>{estado.turnoEquipo === 'A' ? '🔵 Equipo A' : '🔴 Equipo B'}</strong></>}
+          </p>
+        </div>
+        <div className="hidden md:grid place-items-center bg-[#C5221F] rounded-[24px] px-4 text-center shadow-xl">
+          <div>
+            <p className="font-bold text-rose-100">Equipo B</p>
+            <p className="display text-5xl">{sala.marcadorEquipos?.B || 0}</p>
+          </div>
+        </div>
+      </div>
 
       {estado.fase === 'timbre' && !estado.timbre && (
         <p className="text-center text-4xl font-bold py-4 animate-pulse">
@@ -96,27 +143,52 @@ export function MexicanosTV({ code, sala }) {
         </p>
       )}
       {estado.timbre && (
-        <p className="text-center text-4xl font-black text-amber-300 py-2 animate-pop">
+        <p className="text-center text-4xl font-black text-amber-300 py-3 animate-pop">
           🔔 ¡{quienToco?.nombre} tocó primero! ({quienToco?.equipo === 'A' ? '🔵 Equipo A' : '🔴 Equipo B'})
         </p>
       )}
 
-      <div className="grid sm:grid-cols-2 gap-3 max-w-4xl mx-auto">
-        {(estado.respuestas || []).map((r, i) => {
-          const abierta = estado.destapadas?.[i];
-          return (
-            <button key={i} disabled={!puedeTocarTablero || abierta}
-              onClick={() => destapar(i)}
-              className={`min-h-[84px] rounded-2xl text-3xl font-black shadow-lg touch-manipulation ${
-                abierta ? 'bg-green-600 text-white animate-flip' : 'bg-indigo-800 text-amber-300'}`}>
-              {abierta ? `${r.texto} · ${r.puntos}` : `${i + 1}`}
-            </button>
-          );
-        })}
+      <div className="bg-gradient-to-b from-[#0D2B6B] to-[#071A42] border-4 border-blue-300/40 rounded-[32px] p-4 sm:p-5 max-w-5xl mx-auto shadow-2xl">
+        <div className="grid sm:grid-cols-2 gap-3">
+          {(estado.respuestas || []).map((r, i) => {
+            const abierta = estado.destapadas?.[i];
+            return (
+              <button key={i} disabled={!puedeTocarTablero || abierta}
+                onClick={() => destapar(i)}
+                className={`relative min-h-[88px] rounded-[20px] shadow-lg touch-manipulation overflow-hidden border-2 ${
+                  abierta
+                    ? 'bg-gradient-to-r from-amber-200 to-amber-400 text-[#3E2723] border-amber-100 animate-flip'
+                    : 'bg-gradient-to-b from-[#1E5BFF] to-[#0B2E8F] text-white border-blue-300/60'}`}>
+                {abierta ? (
+                  <span className="flex items-center justify-between gap-3 px-5">
+                    <span className="headline text-3xl sm:text-4xl text-left">{r.texto}</span>
+                    <span className="display text-4xl bg-[#C5221F] text-white rounded-full min-w-[76px] py-1 px-3 shadow">
+                      {r.puntos}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="grid place-items-center">
+                    <span className="display text-5xl w-16 h-16 grid place-items-center rounded-full bg-white/15 border-2 border-white/50">
+                      {i + 1}
+                    </span>
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="text-center text-8xl font-black text-red-500 h-28 leading-none mt-2" aria-label={`${estado.strikes || 0} strikes`}>
-        {'X'.repeat(estado.strikes || 0)}
+      <div className="flex justify-center gap-3 my-4" aria-label={`${estado.strikes || 0} strikes`}>
+        {[0, 1, 2].map((i) => (
+          <span key={i}
+            className={`w-24 h-24 grid place-items-center rounded-[20px] border-4 display text-7xl leading-none ${
+              i < (estado.strikes || 0)
+                ? 'bg-red-600/25 border-red-500 text-red-500 animate-wiggle'
+                : 'bg-m3-surfaceContainerHigh/60 border-m3-outlineVariant text-transparent'}`}>
+            X
+          </span>
+        ))}
       </div>
 
       <div className="flex flex-wrap gap-3 justify-center">

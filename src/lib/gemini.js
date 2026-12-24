@@ -41,6 +41,7 @@ const ESQUEMAS = {
   pictionary: 'un arreglo JSON de objetos {"id":"ia-...","palabra":"...","categoria":"..."} con palabras fáciles de dibujar para familia mexicana de 15 a 65 años',
   conocemos: 'un arreglo JSON de objetos {"id":"ia-...","pregunta":"..."} con preguntas divertidas sobre los presentes; puedes usar el marcador [Nombre] para insertar el nombre de un jugador',
   millonario: 'un arreglo JSON de objetos {"id":"ia-...","pregunta":"...","opciones":["A","B","C","D"],"correcta":0} donde "correcta" es el índice 0-3 de la respuesta correcta; cultura general mexicana y universal, dificultad familiar',
+  impostor: 'un arreglo JSON de objetos {"id":"ia-...","palabra":"...","pista":"..."} donde "pista" es una palabra parecida pero distinta (para el modo misterioso); palabras conocidas por familia mexicana de 15 a 65 años',
   mexicanos: 'un arreglo JSON de objetos {"id":"ia-...","pregunta":"Menciona algo que...","respuestas":[{"texto":"...","puntos":30}]} con 5 a 7 respuestas cuyos puntos sumen cerca de 100, estilo encuesta a 100 mexicanos',
 };
 

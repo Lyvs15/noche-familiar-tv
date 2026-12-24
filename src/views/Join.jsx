@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { suscribirSala, actualizarSala, leerSala, firebaseListo } from '../lib/store.js';
-import { btnPrimario, Esperando } from '../lib/ui.jsx';
+import { btnPrimario, Esperando, Icono } from '../lib/ui.jsx';
 import { PictionaryJugador } from '../games/Pictionary.jsx';
 import { ConocemosJugador } from '../games/Conocemos.jsx';
 import { MillonarioJugador } from '../games/Millonario.jsx';
 import { MexicanosJugador } from '../games/Mexicanos.jsx';
+import { ImpostorJugador } from '../games/Impostor.jsx';
 
 export default function Join() {
   const [params] = useSearchParams();
@@ -54,9 +55,12 @@ export default function Join() {
 
   if (!jugadorId || !sala) {
     return (
-      <div className="min-h-[100dvh] bg-gradient-to-b from-indigo-950 to-slate-900 text-white p-5">
-        <h1 className="text-5xl font-black text-center mb-2">🎲 Noche Familiar TV</h1>
-        <p className="text-2xl text-center text-slate-200 mb-6">
+      <div className="fondo-expresivo min-h-[100dvh] text-m3-onSurface p-5">
+        <div className="shape-cookie bg-m3-primaryContainer text-m3-onPrimaryContainer w-28 h-28 mx-auto grid place-items-center animate-floaty mb-3">
+          <Icono nombre="casino" className="text-7xl" />
+        </div>
+        <h1 className="display text-5xl text-center mb-2">Noche Familiar <span className="text-m3-primary">TV</span></h1>
+        <p className="text-2xl text-center text-m3-onSurfaceVariant mb-6">
           Únete desde tu celular, sin instalar nada.
         </p>
         {!firebaseListo && (
@@ -68,21 +72,21 @@ export default function Join() {
         <label className="block text-2xl font-bold mb-2">Código de la sala</label>
         <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 4))}
           placeholder="ABCD" autoCapitalize="characters"
-          className="w-full rounded-2xl p-4 text-4xl font-black tracking-[0.3em] text-center text-slate-900 mb-5" />
+          className="w-full rounded-[24px] p-4 text-4xl font-black tracking-[0.3em] text-center bg-m3-surfaceContainerHigh text-m3-onSurface border-2 border-m3-outlineVariant focus:border-m3-primary outline-none mb-5" />
         <label className="block text-2xl font-bold mb-2">Tu nombre</label>
         <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={24}
           placeholder="Ej. Abuela Rosa"
-          className="w-full rounded-2xl p-4 text-3xl text-slate-900 mb-5" />
+          className="w-full rounded-[24px] p-4 text-3xl bg-m3-surfaceContainerHigh text-m3-onSurface border-2 border-m3-outlineVariant focus:border-m3-primary outline-none mb-5" />
         <p className="text-2xl font-bold mb-2">Elige tu equipo</p>
         <div className="grid grid-cols-2 gap-3 mb-6">
           <button onClick={() => setEquipo('A')}
-            className={`min-h-[84px] rounded-2xl text-3xl font-black touch-manipulation ${
-              equipo === 'A' ? 'bg-blue-500 text-white ring-4 ring-white' : 'bg-slate-700 text-white'}`}>
+            className={`min-h-[84px] rounded-full text-3xl font-extrabold touch-manipulation active:scale-95 transition ${
+              equipo === 'A' ? 'bg-[#0B57D0] text-white ring-4 ring-m3-primary' : 'bg-m3-surfaceContainerHigh text-m3-onSurface'}`}>
             🔵 Equipo A
           </button>
           <button onClick={() => setEquipo('B')}
-            className={`min-h-[84px] rounded-2xl text-3xl font-black touch-manipulation ${
-              equipo === 'B' ? 'bg-rose-500 text-white ring-4 ring-white' : 'bg-slate-700 text-white'}`}>
+            className={`min-h-[84px] rounded-full text-3xl font-extrabold touch-manipulation active:scale-95 transition ${
+              equipo === 'B' ? 'bg-[#C5221F] text-white ring-4 ring-m3-tertiary' : 'bg-m3-surfaceContainerHigh text-m3-onSurface'}`}>
             🔴 Equipo B
           </button>
         </div>
@@ -96,12 +100,12 @@ export default function Join() {
 
   const yo = sala.jugadores?.[jugadorId];
   return (
-    <div className="min-h-[100dvh] bg-gradient-to-b from-indigo-950 to-slate-900 text-white p-4">
+    <div className="fondo-expresivo min-h-[100dvh] text-m3-onSurface p-4">
       <header className="flex items-center justify-between gap-2 mb-4">
         <p className="text-2xl font-black">
           {sala.modo === 'equipos' ? (yo?.equipo === 'A' ? '🔵' : '🔴') : '⭐'} {yo?.nombre}
         </p>
-        <p className="text-2xl font-bold bg-slate-800 rounded-full px-4 py-1">
+        <p className="text-2xl font-extrabold bg-m3-surfaceContainerHigh rounded-full px-4 py-1.5">
           {yo?.puntos || 0} pts · Sala {code}
         </p>
       </header>
@@ -111,6 +115,7 @@ export default function Join() {
       {sala.juego === 'conocemos' && <ConocemosJugador code={code} sala={sala} jugadorId={jugadorId} />}
       {sala.juego === 'millonario' && <MillonarioJugador code={code} sala={sala} jugadorId={jugadorId} />}
       {sala.juego === 'mexicanos' && <MexicanosJugador code={code} sala={sala} jugadorId={jugadorId} />}
+      {sala.juego === 'impostor' && <ImpostorJugador code={code} sala={sala} jugadorId={jugadorId} />}
     </div>
   );
 }

@@ -1188,3 +1188,66 @@ export const mexicanos = [
     ]
   }
 ];
+
+// El Impostor: categorías con palabra secreta y pista parecida.
+// - Modo clásico: el impostor solo ve la categoría.
+// - Modo misterioso: el impostor ve la pista (palabra parecida) y no sabe que lo es.
+const imp = (categoria, emoji, pares) => ({
+  categoria,
+  emoji,
+  palabras: pares.map(([palabra, pista], i) => ({
+    id: `imp-${categoria}-${i + 1}`.toLowerCase().replace(/\s+/g, '-'),
+    palabra,
+    pista,
+  })),
+});
+
+export const impostor = [
+  imp('Comida mexicana', '🌮', [
+    ['Tacos al pastor', 'Tacos de suadero'], ['Pozole', 'Menudo'], ['Tamales', 'Coricos'],
+    ['Chilaquiles', 'Enchiladas'], ['Elote', 'Esquite'], ['Coyotas', 'Empanadas'],
+    ['Birria', 'Barbacoa'], ['Tostadas', 'Sopes'], ['Aguachile', 'Ceviche'],
+    ['Churros', 'Buñuelos'], ['Guacamole', 'Salsa verde'], ['Quesadillas', 'Gorditas'],
+  ]),
+  imp('Animales', '🦁', [
+    ['Perro', 'Lobo'], ['Gato', 'Tigre'], ['Caballo', 'Burro'], ['Elefante', 'Hipopótamo'],
+    ['Pingüino', 'Foca'], ['Águila', 'Halcón'], ['Tiburón', 'Delfín'], ['Mariposa', 'Abeja'],
+    ['Oso', 'Panda'], ['Canguro', 'Koala'], ['Serpiente', 'Lagartija'], ['Búho', 'Murciélago'],
+  ]),
+  imp('Lugares', '📍', [
+    ['Playa', 'Alberca'], ['Mercado', 'Tianguis'], ['Escuela', 'Universidad'],
+    ['Hospital', 'Farmacia'], ['Cine', 'Teatro'], ['Aeropuerto', 'Central de autobuses'],
+    ['Iglesia', 'Catedral'], ['Parque', 'Zoológico'], ['Banco', 'Cajero automático'],
+    ['Gimnasio', 'Estadio'], ['Biblioteca', 'Librería'], ['Cementerio', 'Museo'],
+  ]),
+  imp('Objetos de casa', '🏠', [
+    ['Refrigerador', 'Congelador'], ['Lavadora', 'Secadora'], ['Sofá', 'Sillón'],
+    ['Espejo', 'Ventana'], ['Licuadora', 'Batidora'], ['Ventilador', 'Aire acondicionado'],
+    ['Cama', 'Hamaca'], ['Escoba', 'Trapeador'], ['Televisión', 'Computadora'],
+    ['Regadera', 'Tina'], ['Estufa', 'Horno'], ['Reloj', 'Despertador'],
+  ]),
+  imp('Navidad', '🎄', [
+    ['Árbol de Navidad', 'Nacimiento'], ['Piñata', 'Posada'], ['Santa Claus', 'Reyes Magos'],
+    ['Ponche', 'Champurrado'], ['Villancicos', 'Pastorela'], ['Esferas', 'Luces navideñas'],
+    ['Regalos', 'Intercambio'], ['Cena navideña', 'Recalentado'], ['Reno', 'Camello'],
+    ['Nochebuena', 'Año Nuevo'], ['Buñuelos', 'Rosca de Reyes'], ['Calcetín navideño', 'Corona navideña'],
+  ]),
+  imp('Deportes', '⚽', [
+    ['Fútbol', 'Fútbol americano'], ['Béisbol', 'Softbol'], ['Boxeo', 'Lucha libre'],
+    ['Ciclismo', 'Triatlón'], ['Natación', 'Clavados'], ['Básquetbol', 'Voleibol'],
+    ['Tenis', 'Pádel'], ['Correr maratón', 'Caminata'], ['Golf', 'Boliche'],
+    ['Patinaje', 'Esquí'], ['Surf', 'Buceo'], ['Karate', 'Taekwondo'],
+  ]),
+  imp('Profesiones', '👩‍⚕️', [
+    ['Doctor', 'Enfermero'], ['Maestro', 'Director de escuela'], ['Bombero', 'Policía'],
+    ['Chef', 'Mesero'], ['Psicólogo', 'Psiquiatra'], ['Mecánico', 'Electricista'],
+    ['Panadero', 'Repostero'], ['Piloto', 'Chofer'], ['Dentista', 'Veterinario'],
+    ['Arquitecto', 'Ingeniero'], ['Cantante', 'Actor'], ['Agricultor', 'Jardinero'],
+  ]),
+  imp('Transporte', '🚗', [
+    ['Avión', 'Helicóptero'], ['Tren', 'Metro'], ['Barco', 'Submarino'],
+    ['Bicicleta', 'Motocicleta'], ['Camión', 'Tráiler'], ['Taxi', 'Uber'],
+    ['Globo aerostático', 'Paracaídas'], ['Patineta', 'Patines'], ['Carreta', 'Carruaje'],
+    ['Ambulancia', 'Patrulla'], ['Tractor', 'Excavadora'], ['Lancha', 'Kayak'],
+  ]),
+];
