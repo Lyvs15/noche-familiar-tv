@@ -73,12 +73,16 @@ function PanelGemini() {
 }
 
 export default function TV() {
-  const [code] = useState(() => {
-    const guardado = sessionStorage.getItem('nftv-sala-tv');
-    if (guardado) return guardado;
-    const nuevo = codigoAleatorio();
-    sessionStorage.setItem('nftv-sala-tv', nuevo);
-    return nuevo;
+  // La sala se recuerda en localStorage (no sessionStorage): si la tablet
+  // recarga o se cierra la pestaña, la TV vuelve a la MISMA sala con sus
+  // jugadores y marcador, en vez de crear una nueva y dejarlos fuera.
+  // También acepta #/tv?room=XXXX para recuperar una sala concreta.
+  const [code, setCode] = useState(() => {
+    const deUrl = new URLSearchParams(window.location.hash.split('?')[1] || '')
+      .get('room')?.trim().toUpperCase();
+    const elegido = deUrl || localStorage.getItem('nftv-sala-tv') || codigoAleatorio();
+    localStorage.setItem('nftv-sala-tv', elegido);
+    return elegido;
   });
   const [sala, setSala] = useState(null);
 
@@ -128,6 +132,15 @@ export default function TV() {
           <button className={btnSecundario}
             onClick={() => document.documentElement.requestFullscreen?.().catch(() => {})}>
             ⛶ Pantalla completa
+          </button>
+          <button className={btnSecundario} onClick={() => {
+            if (!window.confirm('¿Crear una sala nueva? Los jugadores tendrán que escanear el QR otra vez y el marcador empieza en cero.')) return;
+            const nuevo = codigoAleatorio();
+            localStorage.setItem('nftv-sala-tv', nuevo);
+            setSala(null);
+            setCode(nuevo);
+          }}>
+            🆕 Sala nueva
           </button>
         </div>
       </header>

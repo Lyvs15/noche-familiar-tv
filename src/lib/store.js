@@ -4,7 +4,7 @@
 // - Sin credenciales: modo demostración local con localStorage, útil para
 //   probar la interfaz abriendo /#/tv y /#/join en pestañas del mismo
 //   navegador. No sirve entre dispositivos distintos.
-import { ref, onValue, set, update, get, serverTimestamp } from 'firebase/database';
+import { ref, onValue, set, update, get, serverTimestamp, increment } from 'firebase/database';
 import { db, firebaseListo } from '../firebase.js';
 
 export { firebaseListo, serverTimestamp };
@@ -106,35 +106,40 @@ export function codigoAleatorio() {
   return Array.from({ length: 4 }, () => letras[Math.floor(Math.random() * letras.length)]).join('');
 }
 
+// Incremento atómico en Firebase: sumar con el valor leído en `sala`
+// pierde puntos cuando dos sumas seguidas parten de la misma foto
+// (p. ej. puntos base + bono de racha en Millonario).
+const suma = (actual, puntos) => (firebaseListo ? increment(puntos) : (actual || 0) + puntos);
+
 // Suma puntos a jugadores (individual) y a su equipo (global acumulado).
 export async function sumarPuntos(code, sala, jugadorIds, puntos) {
   if (!jugadorIds?.length || !puntos) return;
   const cambios = {};
-  const equipos = { A: sala.marcadorEquipos?.A || 0, B: sala.marcadorEquipos?.B || 0 };
+  const porEquipo = { A: 0, B: 0 };
   for (const id of jugadorIds) {
     const j = sala.jugadores?.[id];
     if (!j) continue;
-    cambios[`jugadores/${id}/puntos`] = (j.puntos || 0) + puntos;
+    cambios[`jugadores/${id}/puntos`] = suma(j.puntos, puntos);
     if (sala.modo === 'equipos' && (j.equipo === 'A' || j.equipo === 'B')) {
-      equipos[j.equipo] += puntos;
+      porEquipo[j.equipo] += puntos;
     }
   }
-  cambios['marcadorEquipos'] = equipos;
+  for (const equipo of ['A', 'B']) {
+    if (porEquipo[equipo]) {
+      cambios[`marcadorEquipos/${equipo}`] = suma(sala.marcadorEquipos?.[equipo], porEquipo[equipo]);
+    }
+  }
   await actualizarSala(code, cambios);
 }
 
 // Suma puntos solo al marcador de un equipo (100 Mexicanos Dijeron).
 export async function sumarPuntosEquipo(code, sala, equipo, puntos) {
   const cambios = {
-    marcadorEquipos: {
-      A: sala.marcadorEquipos?.A || 0,
-      B: sala.marcadorEquipos?.B || 0,
-      [equipo]: (sala.marcadorEquipos?.[equipo] || 0) + puntos,
-    },
+    [`marcadorEquipos/${equipo}`]: suma(sala.marcadorEquipos?.[equipo], puntos),
   };
   // cada integrante también suma en su marcador individual
   for (const [id, j] of Object.entries(sala.jugadores || {})) {
-    if (j.equipo === equipo) cambios[`jugadores/${id}/puntos`] = (j.puntos || 0) + puntos;
+    if (j.equipo === equipo) cambios[`jugadores/${id}/puntos`] = suma(j.puntos, puntos);
   }
   await actualizarSala(code, cambios);
 }
