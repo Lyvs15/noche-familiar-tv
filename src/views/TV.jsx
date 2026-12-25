@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import {
   suscribirSala, crearSala, actualizarSala, leerSala, salaNueva,
-  codigoAleatorio, listaJugadores, firebaseListo,
+  codigoAleatorio, listaJugadores, firebaseListo, expulsarJugador,
 } from '../lib/store.js';
-import { Marcador, btnPrimario, btnSecundario, Icono } from '../lib/ui.jsx';
+import { Marcador, btnPrimario, btnSecundario, Icono, BannerConexion } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
 import { obtenerApiKey, guardarApiKey, generarConGemini } from '../lib/gemini.js';
 import { PictionaryTV } from '../games/Pictionary.jsx';
@@ -119,6 +119,7 @@ export default function TV() {
 
   return (
     <div className="fondo-expresivo min-h-screen text-m3-onSurface p-4 sm:p-6">
+      <BannerConexion />
       {!firebaseListo && (
         <div className="bg-amber-400 text-slate-900 rounded-2xl p-4 text-xl font-bold mb-4">
           ⚠️ Modo demostración local: aún no pegas tus credenciales de Firebase en
@@ -134,7 +135,7 @@ export default function TV() {
           </span>
           Noche Familiar <span className="text-m3-primary">TV</span>
         </h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button className={btnSecundario} onClick={() => sonido('fanfarria')}>🔊 Probar sonido</button>
           <button className={btnSecundario}
             onClick={() => document.documentElement.requestFullscreen?.().catch(() => {})}>
@@ -168,10 +169,25 @@ export default function TV() {
 
           <div className="bg-m3-surfaceContainer rounded-[28px] p-5">
             <h3 className="headline text-2xl mb-3 flex items-center gap-2"><Icono nombre="group" className="text-3xl text-m3-primary" /> Jugadores ({jugadores.length})</h3>
-            <ul className="text-xl space-y-1 mb-3">
+            <ul className="text-xl space-y-2 mb-3">
               {jugadores.map((j) => (
-                <li key={j.id}>
-                  {sala.modo === 'equipos' ? (j.equipo === 'A' ? '🔵' : '🔴') : '⭐'} {j.nombre}
+                <li key={j.id} className="flex items-center justify-between gap-2 bg-m3-surfaceContainerHigh rounded-full pl-4 pr-2 py-1.5">
+                  <span className="truncate">
+                    {sala.modo === 'equipos' ? (j.equipo === 'A' ? '🔵' : '🔴') : '⭐'} {j.nombre}
+                  </span>
+                  <button
+                    type="button"
+                    title={`Quitar a ${j.nombre}`}
+                    aria-label={`Quitar a ${j.nombre} de la sala`}
+                    onClick={() => {
+                      if (window.confirm(`¿Quitar a ${j.nombre} de la sala?`)) {
+                        expulsarJugador(code, j.id);
+                      }
+                    }}
+                    className="min-w-[40px] min-h-[40px] rounded-full bg-red-900/60 hover:bg-red-700 text-red-100 text-lg font-black grid place-items-center transition active:scale-95"
+                  >
+                    ✕
+                  </button>
                 </li>
               ))}
               {!jugadores.length && <li className="text-m3-onSurfaceVariant">Nadie todavía. ¡Escaneen el QR!</li>}

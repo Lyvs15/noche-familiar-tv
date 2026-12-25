@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { suscribirConexion } from './store.js';
 
 // Botones Material 3 Expressive: pill, contenedor tonal, rebote al tocar.
 export const btn =
@@ -15,6 +16,47 @@ export const btnTonal = `${btn} bg-m3-tertiaryContainer text-m3-onTertiaryContai
 // Icono Material Symbols Rounded (Google)
 export function Icono({ nombre, className = '' }) {
   return <span className={`material-symbols-rounded ${className}`} aria-hidden="true">{nombre}</span>;
+}
+
+// Aviso claro de desconexión y reconexión automática sin perder la sala ni el marcador.
+export function BannerConexion() {
+  const [conectado, setConectado] = useState(true);
+  const [reconecto, setReconecto] = useState(false);
+
+  useEffect(() => {
+    let estuvoDesconectado = false;
+    let timer = null;
+    const cancelar = suscribirConexion((ok) => {
+      setConectado(ok);
+      if (!ok) {
+        estuvoDesconectado = true;
+        setReconecto(false);
+        clearTimeout(timer);
+      } else if (estuvoDesconectado) {
+        estuvoDesconectado = false;
+        setReconecto(true);
+        clearTimeout(timer);
+        timer = setTimeout(() => setReconecto(false), 3000);
+      }
+    });
+    return () => {
+      clearTimeout(timer);
+      cancelar();
+    };
+  }, []);
+
+  if (conectado && !reconecto) return null;
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={`rounded-2xl px-5 py-3 text-xl font-extrabold text-center mb-4 shadow-lg animate-pop ${
+        conectado ? 'bg-[#1B5E20] text-white' : 'bg-[#B71C1C] text-white'
+      }`}
+    >
+      {conectado ? '✅ Conexión restablecida' : '📡 Sin conexión, reintentando…'}
+    </div>
+  );
 }
 
 export function Marcador({ sala }) {

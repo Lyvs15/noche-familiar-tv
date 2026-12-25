@@ -62,12 +62,116 @@ export async function leerSala(code) {
   return leerLocal(code);
 }
 
+const CLAVE_SALAS_CREADAS = 'nftv-salas-creadas';
+const VEINTICUATRO_HORAS = 24 * 60 * 60 * 1000;
+
+function leerSalasCreadas() {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE_SALAS_CREADAS)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function registrarSalaCreada(code, creadaEn = Date.now()) {
+  try {
+    const lista = leerSalasCreadas().filter((s) => s.code !== code);
+    lista.push({ code, creadaEn });
+    localStorage.setItem(CLAVE_SALAS_CREADAS, JSON.stringify(lista.slice(-50)));
+  } catch {
+    // Ignorar errores de cuota de localStorage
+  }
+}
+
+// Limpia salas de más de 24 horas registradas localmente en esta tablet.
+// Las reglas de Firebase permiten leer/escribir solo rooms/$sala (no listar rooms/).
+export async function limpiarSalasViejas(excluirCode) {
+  const ahora = Date.now();
+  const lista = leerSalasCreadas();
+  const vigentes = [];
+  for (const item of lista) {
+    if (item.code === excluirCode) {
+      vigentes.push(item);
+      continue;
+    }
+    const esVieja = ahora - (item.creadaEn || 0) > VEINTICUATRO_HORAS;
+    if (!esVieja) {
+      vigentes.push(item);
+      continue;
+    }
+    try {
+      if (firebaseListo) {
+        const snap = await get(ref(db, `rooms/${item.code}/creadaEn`));
+        const creadaEn = snap.val();
+        if (!creadaEn || ahora - creadaEn > VEINTICUATRO_HORAS) {
+          await set(ref(db, `rooms/${item.code}`), null);
+        }
+      } else {
+        localStorage.removeItem(claveLocal(item.code));
+      }
+    } catch {
+      // Si falla por red o reglas, se ignora sin interrumpir la creación de sala.
+    }
+  }
+  try {
+    localStorage.setItem(CLAVE_SALAS_CREADAS, JSON.stringify(vigentes));
+  } catch {
+    // Ignorar
+  }
+}
+
 export async function crearSala(code, sala) {
   if (firebaseListo) {
     await set(ref(db, `rooms/${code}`), sala);
   } else {
     escribirLocal(code, sala);
   }
+  registrarSalaCreada(code, sala?.creadaEn || Date.now());
+  limpiarSalasViejas(code);
+}
+
+// Observa el estado de conexión (Firebase .info/connected + navegador online/offline).
+export function suscribirConexion(callback) {
+  let onlineNav = typeof navigator !== 'undefined' ? navigator.onLine : true;
+  let onlineFb = true;
+  let timer = null;
+
+  const emitir = (conectado) => {
+    clearTimeout(timer);
+    if (conectado) {
+      callback(true);
+    } else {
+      // Pequeña espera para no mostrar aviso en el arranque inicial de Firebase.
+      timer = setTimeout(() => callback(false), onlineNav ? 1500 : 0);
+    }
+  };
+
+  const onOnline = () => { onlineNav = true; emitir(onlineFb); };
+  const onOffline = () => { onlineNav = false; emitir(false); };
+  window.addEventListener('online', onOnline);
+  window.addEventListener('offline', onOffline);
+
+  let cancelarFb = () => {};
+  if (firebaseListo) {
+    cancelarFb = onValue(ref(db, '.info/connected'), (snap) => {
+      onlineFb = Boolean(snap.val());
+      emitir(onlineNav && onlineFb);
+    });
+  } else {
+    emitir(onlineNav);
+  }
+
+  return () => {
+    clearTimeout(timer);
+    window.removeEventListener('online', onOnline);
+    window.removeEventListener('offline', onOffline);
+    cancelarFb();
+  };
+}
+
+export async function expulsarJugador(code, jugadorId) {
+  if (!code || !jugadorId) return;
+  await actualizarSala(code, { [`jugadores/${jugadorId}`]: null });
 }
 
 // cambios: objeto { 'ruta/en/la/sala': valor, ... }. valor null borra la ruta.

@@ -131,3 +131,13 @@ Tipografía grande, alto contraste, botones táctiles amplios (mínimo 64 px),
 sin mecánicas de reflejos por milisegundos: el único temporizador es el de
 60 s de Pictionary y se pausa al gritar «¡YA SÉ!». Los sonidos se generan con
 Web Audio API y suenan solo en la tablet/TV.
+
+## Limpieza de salas antiguas en Firebase
+
+Las reglas de Realtime Database permiten lectura y escritura únicamente en
+`rooms/$sala` (sin listar el nodo raíz `rooms/`). Por eso, cada tablet guarda
+en su `localStorage` los códigos de salas que crea y, al iniciar una sala nueva,
+borra automáticamente de Firebase las que tengan más de 24 horas. Si deseas
+borrar salas creadas desde otros dispositivos, puedes limpiarlas manualmente
+desde la consola de Firebase Realtime Database.
+
