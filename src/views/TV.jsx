@@ -12,6 +12,9 @@ import { ConocemosTV } from '../games/Conocemos.jsx';
 import { MillonarioTV } from '../games/Millonario.jsx';
 import { MexicanosTV } from '../games/Mexicanos.jsx';
 import { ImpostorTV } from '../games/Impostor.jsx';
+import { BastaTV } from '../games/Basta.jsx';
+import { MimicaTV } from '../games/Mimica.jsx';
+import { VerdadesTV } from '../games/Verdades.jsx';
 
 const JUEGOS = [
   { id: 'pictionary', nombre: 'Pictionary', icono: 'draw', emoji: '✏️' },
@@ -19,6 +22,9 @@ const JUEGOS = [
   { id: 'millonario', nombre: 'Millonario', icono: 'payments', emoji: '💰' },
   { id: 'mexicanos', nombre: '100 Mexicanos Dijeron', icono: 'live_tv', emoji: '🇲🇽' },
   { id: 'impostor', nombre: 'El Impostor', icono: 'theater_comedy', emoji: '🕵️' },
+  { id: 'basta', nombre: '¡Basta!', icono: 'bolt', emoji: '⚡' },
+  { id: 'mimica', nombre: 'Mímica', icono: 'accessibility_new', emoji: '🎭' },
+  { id: 'verdades', nombre: '2 Verdades 1 Mentira', icono: 'psychology_alt', emoji: '🤥' },
 ];
 
 function PanelGemini() {
@@ -49,7 +55,7 @@ function PanelGemini() {
       <div className="flex flex-wrap gap-3 mb-3">
         <select value={juego} onChange={(e) => setJuego(e.target.value)}
           className="rounded-xl p-3 text-xl text-slate-900">
-          {JUEGOS.map((j) => <option key={j.id} value={j.id}>{j.emoji} {j.nombre}</option>)}
+          {JUEGOS.slice(0, 5).map((j) => <option key={j.id} value={j.id}>{j.emoji} {j.nombre}</option>)}
         </select>
         <input value={tema} onChange={(e) => setTema(e.target.value)}
           placeholder="Tema (opcional): Navidad, fútbol, años 80…"
@@ -265,6 +271,9 @@ export default function TV() {
             {sala.juego === 'millonario' && <MillonarioTV code={code} sala={sala} />}
             {sala.juego === 'mexicanos' && <MexicanosTV code={code} sala={sala} />}
             {sala.juego === 'impostor' && <ImpostorTV code={code} sala={sala} />}
+            {sala.juego === 'basta' && <BastaTV code={code} sala={sala} />}
+            {sala.juego === 'mimica' && <MimicaTV code={code} sala={sala} />}
+            {sala.juego === 'verdades' && <VerdadesTV code={code} sala={sala} />}
           </section>
 
           <div className="text-center mt-5">

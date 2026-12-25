@@ -7,6 +7,9 @@ import { ConocemosJugador } from '../games/Conocemos.jsx';
 import { MillonarioJugador } from '../games/Millonario.jsx';
 import { MexicanosJugador } from '../games/Mexicanos.jsx';
 import { ImpostorJugador } from '../games/Impostor.jsx';
+import { BastaJugador } from '../games/Basta.jsx';
+import { MimicaJugador } from '../games/Mimica.jsx';
+import { VerdadesJugador } from '../games/Verdades.jsx';
 
 const normalizarNombre = (texto) =>
   texto.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
@@ -170,6 +173,9 @@ export default function Join() {
       {sala.juego === 'millonario' && <MillonarioJugador code={code} sala={sala} jugadorId={jugadorId} />}
       {sala.juego === 'mexicanos' && <MexicanosJugador code={code} sala={sala} jugadorId={jugadorId} />}
       {sala.juego === 'impostor' && <ImpostorJugador code={code} sala={sala} jugadorId={jugadorId} />}
+      {sala.juego === 'basta' && <BastaJugador code={code} sala={sala} jugadorId={jugadorId} />}
+      {sala.juego === 'mimica' && <MimicaJugador code={code} sala={sala} jugadorId={jugadorId} />}
+      {sala.juego === 'verdades' && <VerdadesJugador code={code} sala={sala} jugadorId={jugadorId} />}
     </div>
   );
 }

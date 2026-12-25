@@ -3009,3 +3009,256 @@ export const impostor = [
     ]
   }
 ];
+
+export const mimica = [
+  {
+    "id": "mim-1",
+    "texto": "Romper una piñata con los ojos vendados",
+    "categoria": "Fiesta"
+  },
+  {
+    "id": "mim-2",
+    "texto": "Santa Claus bajando por la chimenea",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "mim-3",
+    "texto": "Taquero cortando pastor del trompo",
+    "categoria": "Oficio"
+  },
+  {
+    "id": "mim-4",
+    "texto": "El Chavo del 8",
+    "categoria": "Personaje"
+  },
+  {
+    "id": "mim-5",
+    "texto": "Spider-Man lanzando telarañas",
+    "categoria": "Personaje"
+  },
+  {
+    "id": "mim-6",
+    "texto": "Hacer tortillas a mano",
+    "categoria": "Cocina"
+  },
+  {
+    "id": "mim-7",
+    "texto": "Cantar como mariachi",
+    "categoria": "Música"
+  },
+  {
+    "id": "mim-8",
+    "texto": "Luchador entrando al ring",
+    "categoria": "Deporte"
+  },
+  {
+    "id": "mim-9",
+    "texto": "Envolver un regalo de Navidad",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "mim-10",
+    "texto": "Pisar un Lego descalzo",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-11",
+    "texto": "Comer un taco muy picoso",
+    "categoria": "Comida"
+  },
+  {
+    "id": "mim-12",
+    "texto": "Bailar Payaso de Rodeo",
+    "categoria": "Baile"
+  },
+  {
+    "id": "mim-13",
+    "texto": "Gato bañándose",
+    "categoria": "Animal"
+  },
+  {
+    "id": "mim-14",
+    "texto": "Pingüino caminando en el hielo",
+    "categoria": "Animal"
+  },
+  {
+    "id": "mim-15",
+    "texto": "Elefante con su trompa",
+    "categoria": "Animal"
+  },
+  {
+    "id": "mim-16",
+    "texto": "Canguro saltando",
+    "categoria": "Animal"
+  },
+  {
+    "id": "mim-17",
+    "texto": "Dentista revisando una muela",
+    "categoria": "Oficio"
+  },
+  {
+    "id": "mim-18",
+    "texto": "Mesero cargando charola pesada",
+    "categoria": "Oficio"
+  },
+  {
+    "id": "mim-19",
+    "texto": "Bombero apagando un incendio",
+    "categoria": "Oficio"
+  },
+  {
+    "id": "mim-20",
+    "texto": "Portero atajando un penal",
+    "categoria": "Deporte"
+  },
+  {
+    "id": "mim-21",
+    "texto": "Boxeador esquivando golpes",
+    "categoria": "Deporte"
+  },
+  {
+    "id": "mim-22",
+    "texto": "Nadar estilo mariposa",
+    "categoria": "Deporte"
+  },
+  {
+    "id": "mim-23",
+    "texto": "Abrir una lata sin abrelatas",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-24",
+    "texto": "Subir escaleras muy cansado",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-25",
+    "texto": "Tomar café demasiado caliente",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-26",
+    "texto": "Buscar señal de celular",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-27",
+    "texto": "Poner la estrella en el árbol de Navidad",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "mim-28",
+    "texto": "Comer las 12 uvas rápido en Año Nuevo",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "mim-29",
+    "texto": "Cantinflas",
+    "categoria": "Personaje"
+  },
+  {
+    "id": "mim-30",
+    "texto": "El Chapulín Colorado",
+    "categoria": "Personaje"
+  },
+  {
+    "id": "mim-31",
+    "texto": "Batman",
+    "categoria": "Personaje"
+  },
+  {
+    "id": "mim-32",
+    "texto": "Harry Potter lanzando un hechizo",
+    "categoria": "Personaje"
+  },
+  {
+    "id": "mim-33",
+    "texto": "Tocar el acordeón",
+    "categoria": "Música"
+  },
+  {
+    "id": "mim-34",
+    "texto": "Tocar la batería",
+    "categoria": "Música"
+  },
+  {
+    "id": "mim-35",
+    "texto": "Dirigir una orquesta",
+    "categoria": "Música"
+  },
+  {
+    "id": "mim-36",
+    "texto": "Manejar en tráfico pesado",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-37",
+    "texto": "Pasear a un perro que jala mucho",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-38",
+    "texto": "Hacer un muñeco de nieve",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "mim-39",
+    "texto": "Reno jalando el trineo",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "mim-40",
+    "texto": "Tiburón nadando",
+    "categoria": "Animal"
+  },
+  {
+    "id": "mim-41",
+    "texto": "Gallo cantando en la mañana",
+    "categoria": "Animal"
+  },
+  {
+    "id": "mim-42",
+    "texto": "Chango comiendo plátano",
+    "categoria": "Animal"
+  },
+  {
+    "id": "mim-43",
+    "texto": "Mago sacando un conejo del sombrero",
+    "categoria": "Oficio"
+  },
+  {
+    "id": "mim-44",
+    "texto": "Fotógrafo tomando foto familiar",
+    "categoria": "Oficio"
+  },
+  {
+    "id": "mim-45",
+    "texto": "Peluquero cortando el cabello",
+    "categoria": "Oficio"
+  },
+  {
+    "id": "mim-46",
+    "texto": "Preparar guacamole en molcajete",
+    "categoria": "Cocina"
+  },
+  {
+    "id": "mim-47",
+    "texto": "Soplar las velas de un pastel",
+    "categoria": "Fiesta"
+  },
+  {
+    "id": "mim-48",
+    "texto": "Caminar con zapatos nuevos que aprietan",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-49",
+    "texto": "Dormirse parado en el camión",
+    "categoria": "Acción"
+  },
+  {
+    "id": "mim-50",
+    "texto": "Abrir un regalo que no te gustó y fingir sonrisa",
+    "categoria": "Navidad"
+  }
+];
