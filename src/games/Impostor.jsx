@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { actualizarSala, sumarPuntos, listaJugadores } from '../lib/store.js';
 import { impostor as banco } from '../data/bank.js';
 import { contenidoGenerado } from '../lib/gemini.js';
-import { btnPrimario, btnSecundario, btnVerde, btnRojo, btnTonal, Icono, Esperando } from '../lib/ui.jsx';
+import { btnPrimario, btnSecundario, btnVerde, btnRojo, btnTonal, Icono, Esperando, Temporizador, Confeti } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
 
 // El Impostor (deducción social, estilo apps del género):
@@ -186,7 +186,8 @@ export function ImpostorTV({ code, sala }) {
 
   return (
     <div className="w-full text-m3-onSurface text-center animate-rise">
-      <p className="inline-flex items-center gap-2 bg-m3-surfaceContainerHigh rounded-full px-5 py-2 text-2xl font-extrabold mb-4">
+      <Confeti activo={estado.fase === 'resultado'} />
+      <p className="inline-flex flex-wrap items-center justify-center gap-2 bg-m3-surfaceContainerHigh rounded-full px-5 py-2 text-xl sm:text-2xl font-extrabold mb-4">
         <span className="text-3xl">{estado.emoji}</span> {estado.categoria}
         <span className="text-m3-onSurfaceVariant font-bold">
           · {estado.modo === 'misterioso' ? 'Modo misterioso' : 'Modo clásico'}
@@ -196,8 +197,8 @@ export function ImpostorTV({ code, sala }) {
 
       {estado.fase === 'reparto' && (
         <>
-          <h2 className="display text-6xl mb-3">🤫 Miren su carta en secreto</h2>
-          <p className="text-3xl text-m3-onSurfaceVariant mb-6">
+          <h2 className="display text-4xl sm:text-6xl mb-3">🤫 Miren su carta en secreto</h2>
+          <p className="text-2xl sm:text-3xl text-m3-onSurfaceVariant mb-6">
             Mantengan presionada la carta en su celular para verla. ¡Que nadie más la vea!
           </p>
           <div className="flex flex-wrap gap-3 justify-center mb-8">
@@ -222,18 +223,18 @@ export function ImpostorTV({ code, sala }) {
       {estado.fase === 'debate' && (
         <>
           {estado.empate && (
-            <p className="text-3xl font-black text-amber-300 mb-3 animate-pop">
+            <p className="text-2xl sm:text-3xl font-black text-amber-300 mb-3 animate-pop">
               🤝 ¡Empate en la votación! Otra vuelta de pistas y a votar de nuevo.
             </p>
           )}
-          <h2 className="display text-6xl mb-2">🗣️ Una pista por turno</h2>
-          <p className="text-3xl text-m3-onSurfaceVariant mb-5">
+          <h2 className="display text-4xl sm:text-6xl mb-2">🗣️ Una pista por turno</h2>
+          <p className="text-2xl sm:text-3xl text-m3-onSurfaceVariant mb-5">
             Ni tan obvia que el impostor adivine, ni tan vaga que sospechen de ti.
           </p>
           {restante !== null && (
-            <p className={`display text-7xl mb-5 ${restante <= 30 ? 'text-red-400 animate-pulse' : ''}`}>
-              {Math.floor(restante / 60)}:{String(restante % 60).padStart(2, '0')}
-            </p>
+            <div className="mb-5">
+              <Temporizador segundos={restante} alertaEn={30} mostrarMinutos />
+            </div>
           )}
           <div className="flex flex-wrap gap-3 justify-center mb-8">
             {(estado.orden || []).map((id, i) => (

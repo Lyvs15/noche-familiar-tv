@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { actualizarSala, sumarPuntos, listaJugadores } from '../lib/store.js';
 import { pictionary as banco } from '../data/bank.js';
 import { contenidoGenerado, elegirSinRepetir } from '../lib/gemini.js';
-import { btnPrimario, btnSecundario, btnVerde, btnRojo, Esperando } from '../lib/ui.jsx';
+import { btnPrimario, btnSecundario, btnVerde, btnRojo, Esperando, Temporizador, Confeti } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
 
 const DURACION = 60_000;
@@ -102,13 +102,10 @@ export function PictionaryTV({ code, sala }) {
 
   return (
     <div className="w-full text-white">
+      <Confeti activo={estado.fase === 'correcto'} />
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <h2 className="text-4xl font-black">✏️ Dibuja: {dibujante?.nombre || '…'}</h2>
-        {estado.fase === 'dibujar' && (
-          <div className={`text-5xl font-black px-5 py-1 rounded-2xl ${restante <= 10 ? 'bg-red-600' : 'bg-slate-700'}`}>
-            ⏱️ {restante}
-          </div>
-        )}
+        <h2 className="text-3xl sm:text-4xl font-black">✏️ Dibuja: {dibujante?.nombre || '…'}</h2>
+        {estado.fase === 'dibujar' && <Temporizador segundos={restante} alertaEn={10} />}
       </div>
 
       {estado.fase === 'elegir' && (

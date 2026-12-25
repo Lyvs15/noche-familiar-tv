@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { suscribirSala, actualizarSala, leerSala, firebaseListo } from '../lib/store.js';
-import { btnPrimario, Esperando, Icono, BannerConexion } from '../lib/ui.jsx';
+import { btnPrimario, Esperando, Icono, BannerConexion, GuirnaldaNavidad } from '../lib/ui.jsx';
 import { PictionaryJugador } from '../games/Pictionary.jsx';
 import { ConocemosJugador } from '../games/Conocemos.jsx';
 import { MillonarioJugador } from '../games/Millonario.jsx';
@@ -97,11 +97,12 @@ export default function Join() {
   if (!jugadorId || !sala) {
     return (
       <div className="fondo-expresivo min-h-[100dvh] text-m3-onSurface p-5">
+        <GuirnaldaNavidad />
         <BannerConexion />
         <div className="shape-cookie bg-m3-primaryContainer text-m3-onPrimaryContainer w-28 h-28 mx-auto grid place-items-center animate-floaty mb-3">
           <Icono nombre="casino" className="text-7xl" />
         </div>
-        <h1 className="display text-5xl text-center mb-2">Noche Familiar <span className="text-m3-primary">TV</span></h1>
+        <h1 className="display text-5xl text-center mb-2">Noche Familiar <span className="text-m3-primary">TV</span> 🎄</h1>
         <p className="text-2xl text-center text-m3-onSurfaceVariant mb-6">
           Únete desde tu celular, sin instalar nada.
         </p>

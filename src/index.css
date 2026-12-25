@@ -9,8 +9,8 @@ html {
 body {
   overflow-x: hidden;
   font-family: 'Roboto Flex', 'Google Sans', system-ui, Roboto, sans-serif;
-  background-color: #141218;
-  color: #e6e0e9;
+  background-color: #0F1914;
+  color: #F5F3EC;
   font-variation-settings: 'opsz' 24;
 }
 
@@ -41,16 +41,29 @@ button, a {
 .shape-blob { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
 .shape-arch { border-radius: 999px 999px 28px 28px; }
 
-/* Fondo con formas tonales, estilo Material You */
+/* Fondo con formas tonales navideñas, estilo Material You */
 .fondo-expresivo {
   position: relative;
   isolation: isolate;
+  overflow-x: hidden;
   background:
-    radial-gradient(60rem 40rem at 110% -10%, rgba(79, 55, 139, 0.55), transparent 60%),
-    radial-gradient(50rem 36rem at -10% 110%, rgba(99, 59, 72, 0.45), transparent 60%),
-    radial-gradient(36rem 28rem at 85% 100%, rgba(0, 105, 92, 0.28), transparent 60%),
-    #141218;
+    radial-gradient(58rem 38rem at 105% -5%, rgba(168, 28, 36, 0.45), transparent 62%),
+    radial-gradient(52rem 36rem at -8% 108%, rgba(27, 94, 52, 0.48), transparent 62%),
+    radial-gradient(38rem 28rem at 85% 98%, rgba(212, 160, 23, 0.24), transparent 60%),
+    #0F1914;
 }
+
+/* Luces navideñas decorativas en la parte superior */
+.luz-navidad {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  animation: bulb 1.8s ease-in-out infinite;
+}
+.luz-navidad:nth-child(4n + 1) { background: #FF5252; box-shadow: 0 0 10px 2px rgba(255, 82, 82, 0.75); }
+.luz-navidad:nth-child(4n + 2) { background: #FFD54F; box-shadow: 0 0 10px 2px rgba(255, 213, 79, 0.75); animation-delay: 0.45s; }
+.luz-navidad:nth-child(4n + 3) { background: #69F0AE; box-shadow: 0 0 10px 2px rgba(105, 240, 174, 0.75); animation-delay: 0.9s; }
+.luz-navidad:nth-child(4n + 4) { background: #FFF8E1; box-shadow: 0 0 10px 2px rgba(255, 248, 225, 0.75); animation-delay: 1.35s; }
 
 /* Marquesina de focos del tablero tipo concurso de TV */
 .foco {
@@ -71,4 +84,13 @@ button, a {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+}
+
+/* Respeto a la preferencia del sistema de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -106,7 +106,108 @@ export function Esperando({ texto = 'Esperando a que la TV inicie…' }) {
         <Icono nombre="casino" className="text-7xl" />
       </div>
       <p className="headline text-3xl">{texto}</p>
-      <p className="text-xl text-m3-onSurfaceVariant mt-2">Mira la pantalla de la TV</p>
+      <p className="text-xl text-m3-onSurfaceVariant mt-2">Mira la pantalla de la TV 🎄</p>
     </div>
+  );
+}
+
+// Guirnalda sutil de luces navideñas para el encabezado.
+export function GuirnaldaNavidad() {
+  return (
+    <div className="flex justify-center items-center gap-3 sm:gap-5 mb-3 overflow-hidden" aria-hidden="true">
+      {Array.from({ length: 16 }).map((_, i) => (
+        <span key={i} className="luz-navidad shrink-0" />
+      ))}
+    </div>
+  );
+}
+
+// Temporizador consistente para todos los juegos que usan reloj.
+export function Temporizador({ segundos, alertaEn = 10, mostrarMinutos = false }) {
+  if (segundos === null || segundos === undefined) return null;
+  const urgente = segundos <= alertaEn;
+  const texto = mostrarMinutos
+    ? `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, '0')}`
+    : `${segundos}s`;
+  return (
+    <div
+      role="timer"
+      aria-live="off"
+      className={`inline-flex items-center gap-2 rounded-full px-6 py-2 display text-4xl sm:text-5xl tabular-nums shadow-lg ${
+        urgente
+          ? 'bg-[#B71C1C] text-white animate-pulse'
+          : 'bg-m3-surfaceContainerHighest text-m3-primary border-2 border-m3-outlineVariant'
+      }`}
+    >
+      <span aria-hidden="true">⏱️</span>
+      <span>{texto}</span>
+    </div>
+  );
+}
+
+// Confeti ligero en canvas (sin librerías externas) que respeta prefers-reduced-motion.
+const COLORES_CONFETI = ['#FFD56B', '#EF5350', '#66BB6A', '#FFF8E1', '#FFB74D', '#81C784'];
+
+export function Confeti({ activo }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (!activo) {
+      setVisible(false);
+      return;
+    }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    setVisible(true);
+    const t = setTimeout(() => setVisible(false), 2600);
+    return () => clearTimeout(t);
+  }, [activo]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const canvas = document.getElementById('nftv-confeti-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particulas = Array.from({ length: 70 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.35,
+      w: 8 + Math.random() * 8,
+      h: 5 + Math.random() * 6,
+      vx: (Math.random() - 0.5) * 4,
+      vy: 3 + Math.random() * 5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.2,
+      color: COLORES_CONFETI[Math.floor(Math.random() * COLORES_CONFETI.length)],
+    }));
+
+    let rafId;
+    const dibujar = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particulas) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      rafId = requestAnimationFrame(dibujar);
+    };
+    rafId = requestAnimationFrame(dibujar);
+    return () => cancelAnimationFrame(rafId);
+  }, [visible]);
+
+  if (!visible) return null;
+  return (
+    <canvas
+      id="nftv-confeti-canvas"
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-50"
+    />
   );
 }

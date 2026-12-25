@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { actualizarSala, sumarPuntos, listaJugadores } from '../lib/store.js';
 import { millonario as banco } from '../data/bank.js';
 import { contenidoGenerado, elegirSinRepetir } from '../lib/gemini.js';
-import { btnPrimario, btnSecundario, Esperando } from '../lib/ui.jsx';
+import { btnPrimario, btnSecundario, Esperando, Confeti } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
 
 export const ESCALERA = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000];
@@ -60,23 +60,24 @@ export function MillonarioTV({ code, sala }) {
 
   return (
     <div className="w-full text-white">
-      <div className="flex flex-wrap gap-4">
-        <div className="flex-1 min-w-[320px]">
-          <p className="text-2xl font-bold text-amber-300 mb-1">
+      <Confeti activo={estado.fase === 'revelar'} />
+      <div className="flex flex-col xl:flex-row gap-4">
+        <div className="flex-1 min-w-0">
+          <p className="text-xl sm:text-2xl font-bold text-amber-300 mb-1">
             Nivel {nivel} de 10 · Vale {ESCALERA[nivel - 1]} puntos
           </p>
-          <h2 className="text-5xl font-black mb-6 animate-pop">{estado.pregunta}</h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-6 animate-pop break-words">{estado.pregunta}</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {(estado.opciones || []).map((op, i) => {
               const eliminada = (estado.eliminadas || []).includes(i);
               const esCorrecta = estado.fase === 'revelar' && i === estado.correcta;
               return (
                 <div key={i}
-                  className={`rounded-2xl px-5 py-4 text-3xl font-bold ${
-                    esCorrecta ? 'bg-green-500 animate-pop' : eliminada ? 'bg-slate-800 text-slate-500 line-through' : 'bg-indigo-800'}`}>
+                  className={`rounded-2xl px-4 sm:px-5 py-4 text-2xl sm:text-3xl font-bold break-words ${
+                    esCorrecta ? 'bg-green-600 text-white animate-pop' : eliminada ? 'bg-slate-800 text-slate-400 line-through' : 'bg-indigo-800 text-white'}`}>
                   {LETRAS[i]}) {eliminada ? '—' : op}
                   {estado.mostrarVotoSala && total > 0 && !eliminada && (
-                    <span className="block text-2xl text-amber-300">
+                    <span className="block text-xl sm:text-2xl text-amber-300">
                       🗳️ {Math.round((conteo[i] / total) * 100)}% de la sala
                     </span>
                   )}
@@ -84,7 +85,7 @@ export function MillonarioTV({ code, sala }) {
               );
             })}
           </div>
-          <p className="text-2xl mt-4">Respuestas recibidas: {total} de {jugadores.length}</p>
+          <p className="text-xl sm:text-2xl mt-4">Respuestas recibidas: {total} de {jugadores.length}</p>
           <div className="flex flex-wrap gap-3 mt-4">
             {estado.fase === 'pregunta' && (
               <>
@@ -138,7 +139,7 @@ export function MillonarioTV({ code, sala }) {
             )}
             {estado.fase === 'revelar' && nivel >= 10 && (
               <>
-                <p className="text-4xl font-black text-amber-300 w-full">🏆 ¡Completaron la escalera!</p>
+                <p className="text-3xl sm:text-4xl font-black text-amber-300 w-full">🏆 ¡Completaron la escalera!</p>
                 <button className={btnPrimario} onClick={() => nuevaPregunta(code, sala, 1)}>
                   🔁 Jugar otra escalera
                 </button>
@@ -146,12 +147,12 @@ export function MillonarioTV({ code, sala }) {
             )}
           </div>
         </div>
-        <ol className="w-44 space-y-1 text-xl font-bold">
+        <ol className="grid grid-cols-2 sm:grid-cols-5 xl:grid-cols-1 xl:w-44 gap-1.5 text-lg sm:text-xl font-bold shrink-0">
           {[...ESCALERA].reverse().map((puntos, i) => {
             const n = 10 - i;
             return (
-              <li key={n} className={`rounded-lg px-3 py-1 flex justify-between ${
-                n === nivel ? 'bg-amber-400 text-slate-900' : n < nivel ? 'bg-green-700' : 'bg-slate-800 text-slate-300'}`}>
+              <li key={n} className={`rounded-lg px-3 py-1 flex justify-between gap-2 ${
+                n === nivel ? 'bg-amber-400 text-slate-900' : n < nivel ? 'bg-green-700 text-white' : 'bg-m3-surfaceContainerHigh text-m3-onSurfaceVariant'}`}>
                 <span>{n}</span><span>{puntos}</span>
               </li>
             );

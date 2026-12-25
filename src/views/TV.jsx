@@ -4,7 +4,7 @@ import {
   suscribirSala, crearSala, actualizarSala, leerSala, salaNueva,
   codigoAleatorio, listaJugadores, firebaseListo, expulsarJugador,
 } from '../lib/store.js';
-import { Marcador, btnPrimario, btnSecundario, Icono, BannerConexion } from '../lib/ui.jsx';
+import { Marcador, btnPrimario, btnSecundario, Icono, BannerConexion, GuirnaldaNavidad } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
 import { obtenerApiKey, guardarApiKey, generarConGemini } from '../lib/gemini.js';
 import { PictionaryTV } from '../games/Pictionary.jsx';
@@ -119,6 +119,7 @@ export default function TV() {
 
   return (
     <div className="fondo-expresivo min-h-screen text-m3-onSurface p-4 sm:p-6">
+      <GuirnaldaNavidad />
       <BannerConexion />
       {!firebaseListo && (
         <div className="bg-amber-400 text-slate-900 rounded-2xl p-4 text-xl font-bold mb-4">
@@ -129,11 +130,11 @@ export default function TV() {
       )}
 
       <header className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h1 className="display text-4xl sm:text-6xl flex items-center gap-3">
-          <span className="shape-cookie bg-m3-primaryContainer text-m3-onPrimaryContainer w-16 h-16 sm:w-20 sm:h-20 grid place-items-center animate-floaty">
-            <Icono nombre="casino" className="text-5xl sm:text-6xl" />
+        <h1 className="display text-3xl sm:text-5xl lg:text-6xl flex items-center gap-3">
+          <span className="shape-cookie bg-m3-primaryContainer text-m3-onPrimaryContainer w-14 h-14 sm:w-20 sm:h-20 grid place-items-center animate-floaty shrink-0">
+            <Icono nombre="casino" className="text-4xl sm:text-6xl" />
           </span>
-          Noche Familiar <span className="text-m3-primary">TV</span>
+          <span>Noche Familiar <span className="text-m3-primary">TV</span> <span aria-hidden="true">🎄</span></span>
         </h1>
         <div className="flex flex-wrap gap-2">
           <button className={btnSecundario} onClick={() => sonido('fanfarria')}>🔊 Probar sonido</button>
@@ -153,21 +154,21 @@ export default function TV() {
         </div>
       </header>
 
-      <div className="grid lg:grid-cols-[340px_1fr] gap-5 items-start">
-        <aside className="space-y-4">
-          <div className="bg-m3-onSurface text-m3-surface rounded-[28px] p-5 text-center shadow-xl">
+      <div className="grid lg:grid-cols-[320px_1fr] xl:grid-cols-[340px_1fr] gap-5 items-start">
+        <aside className="space-y-4 min-w-0">
+          <div className="bg-m3-onSurface text-m3-surface rounded-[28px] p-5 text-center shadow-xl border-2 border-m3-primary/40">
             <p className="text-2xl font-bold">Escanea para unirte</p>
             <div className="flex justify-center my-2">
-              <QRCodeSVG value={enlaceUnion} size={240} />
+              <QRCodeSVG value={enlaceUnion} size={220} className="max-w-full h-auto" />
             </div>
-            <p className="display text-6xl tracking-[0.25em]">{code}</p>
+            <p className="display text-5xl sm:text-6xl tracking-[0.22em]">{code}</p>
             <a href={enlaceWhatsApp} target="_blank" rel="noreferrer"
               className="block mt-3 bg-[#1FA855] text-white text-2xl font-extrabold rounded-full py-3 px-4 active:scale-95 transition">
               💬 Compartir por WhatsApp
             </a>
           </div>
 
-          <div className="bg-m3-surfaceContainer rounded-[28px] p-5">
+          <div className="bg-m3-surfaceContainer rounded-[28px] p-5 border border-m3-outlineVariant/60">
             <h3 className="headline text-2xl mb-3 flex items-center gap-2"><Icono nombre="group" className="text-3xl text-m3-primary" /> Jugadores ({jugadores.length})</h3>
             <ul className="text-xl space-y-2 mb-3">
               {jugadores.map((j) => (
@@ -203,26 +204,26 @@ export default function TV() {
           <Marcador sala={sala} />
         </aside>
 
-        <main>
-          <nav className="flex flex-wrap gap-2.5 mb-5">
+        <main className="min-w-0">
+          <nav className="flex flex-wrap gap-2.5 mb-5" aria-label="Selector de juegos">
             {JUEGOS.map((j) => (
               <button key={j.id} onClick={() => cambiarJuego(j.id)}
-                className={`min-h-[68px] rounded-full text-2xl font-extrabold tracking-tight px-6 py-3 shadow-lg active:scale-95 hover:scale-[1.03] transition-transform duration-300 [transition-timing-function:cubic-bezier(.34,1.56,.64,1)] touch-manipulation flex items-center gap-2 ${
+                className={`min-h-[68px] rounded-full text-xl sm:text-2xl font-extrabold tracking-tight px-5 sm:px-6 py-3 shadow-lg active:scale-95 hover:scale-[1.03] transition-transform duration-300 [transition-timing-function:cubic-bezier(.34,1.56,.64,1)] touch-manipulation flex items-center gap-2 ${
                   sala.juego === j.id
                     ? 'bg-m3-primary text-m3-onPrimary'
-                    : 'bg-m3-surfaceContainerHigh text-m3-onSurface'}`}>
-                <Icono nombre={j.icono} className="text-4xl" />
+                    : 'bg-m3-surfaceContainerHigh text-m3-onSurface border border-m3-outlineVariant/50'}`}>
+                <Icono nombre={j.icono} className="text-3xl sm:text-4xl" />
                 {j.emoji} {j.nombre}
               </button>
             ))}
           </nav>
 
-          <section className="bg-m3-surfaceContainer/80 backdrop-blur rounded-[32px] p-5 sm:p-7 min-h-[420px] shadow-xl">
+          <section className="bg-m3-surfaceContainer/85 backdrop-blur rounded-[32px] p-4 sm:p-7 min-h-[420px] shadow-xl border border-m3-outlineVariant/50 overflow-hidden">
             {sala.juego === 'lobby' && (
-              <div className="text-center py-10">
-                <div className="shape-blob bg-m3-tertiaryContainer w-36 h-36 mx-auto grid place-items-center text-7xl mb-5 animate-floaty">🍿</div>
-                <h2 className="display text-6xl mb-3">¡Bienvenidos a la Noche Familiar!</h2>
-                <p className="text-3xl text-m3-onSurfaceVariant max-w-3xl mx-auto">
+              <div className="text-center py-8 sm:py-10">
+                <div className="shape-blob bg-m3-primaryContainer w-36 h-36 mx-auto grid place-items-center text-7xl mb-5 animate-floaty">🎄</div>
+                <h2 className="display text-4xl sm:text-6xl mb-3">¡Felices Fiestas en Noche Familiar!</h2>
+                <p className="text-2xl sm:text-3xl text-m3-onSurfaceVariant max-w-3xl mx-auto">
                   Escaneen el código QR con su celular, escriban su nombre,
                   elijan equipo y la TV elige el primer juego. Sin instalar nada.
                 </p>

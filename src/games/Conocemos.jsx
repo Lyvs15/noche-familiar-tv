@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { actualizarSala, sumarPuntos, listaJugadores } from '../lib/store.js';
 import { conocemos as banco } from '../data/bank.js';
 import { contenidoGenerado, elegirSinRepetir } from '../lib/gemini.js';
-import { btnPrimario, btnSecundario, Esperando } from '../lib/ui.jsx';
+import { btnPrimario, btnSecundario, Esperando, Confeti } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
 
 function barajar(arr) {
@@ -80,7 +80,8 @@ export function ConocemosTV({ code, sala }) {
 
   return (
     <div className="w-full text-white text-center">
-      <h2 className="text-5xl font-black mb-8 animate-pop">{estado.pregunta}</h2>
+      <Confeti activo={estado.fase === 'resultados'} />
+      <h2 className="text-3xl sm:text-5xl font-black mb-8 animate-pop">{estado.pregunta}</h2>
       {estado.fase === 'votar' && (
         <>
           <p className="text-3xl mb-6">🗳️ Votos recibidos: {totalVotos} de {jugadores.length} (sin prisa)</p>
