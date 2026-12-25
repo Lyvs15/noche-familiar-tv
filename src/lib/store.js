@@ -4,7 +4,7 @@
 // - Sin credenciales: modo demostración local con localStorage, útil para
 //   probar la interfaz abriendo /#/tv y /#/join en pestañas del mismo
 //   navegador. No sirve entre dispositivos distintos.
-import { ref, onValue, set, update, get, serverTimestamp, increment } from 'firebase/database';
+import { ref, onValue, set, update, get, serverTimestamp, increment, runTransaction } from 'firebase/database';
 import { db, firebaseListo } from '../firebase.js';
 
 export { firebaseListo, serverTimestamp };
@@ -172,6 +172,64 @@ export function suscribirConexion(callback) {
 export async function expulsarJugador(code, jugadorId) {
   if (!code || !jugadorId) return;
   await actualizarSala(code, { [`jugadores/${jugadorId}`]: null });
+}
+
+// Genera un código de 4 letras que no choque con una sala activa (<24h) de otra familia.
+export async function codigoLibreAleatorio() {
+  for (let i = 0; i < 6; i++) {
+    const candidato = codigoAleatorio();
+    try {
+      const existente = await leerSala(candidato);
+      if (!existente || Date.now() - (existente.creadaEn || 0) > VEINTICUATRO_HORAS) {
+        return candidato;
+      }
+    } catch {
+      return candidato;
+    }
+  }
+  return codigoAleatorio();
+}
+
+// Timbre atómico con runTransaction: si dos celulares tocan al mismo milisegundo,
+// solo el primero gana y el segundo nunca lo sobrescribe.
+export async function intentarTimbre(code, jugadorId, equipo) {
+  if (firebaseListo) {
+    const res = await runTransaction(ref(db, `rooms/${code}/estado/timbre`), (actual) => {
+      if (actual && actual.jugadorId) return; // aborta: alguien ya tocó primero
+      return { jugadorId, equipo: equipo || 'A', en: serverTimestamp() };
+    });
+    if (res.committed) {
+      await actualizarSala(code, { 'estado/turnoEquipo': equipo || 'A' });
+    }
+    return res.committed;
+  }
+  const sala = leerLocal(code);
+  if (sala?.estado?.timbre?.jugadorId) return false;
+  await actualizarSala(code, {
+    'estado/timbre': { jugadorId, equipo: equipo || 'A', en: Date.now() },
+    'estado/turnoEquipo': equipo || 'A',
+  });
+  return true;
+}
+
+// Reclamo atómico de "¡YA SÉ!" en Pictionary para evitar que dos jugadores se sobrescriban.
+export async function intentarAdivinarPictionary(code, jugadorId, terminaEn) {
+  const restanteMs = Math.max(0, (terminaEn || Date.now()) - Date.now());
+  if (firebaseListo) {
+    const res = await runTransaction(ref(db, `rooms/${code}/estado`), (estado) => {
+      if (!estado || estado.fase !== 'dibujar') return; // ya alguien gritó o terminó
+      return { ...estado, fase: 'adivino', adivinadorId: jugadorId, restanteMs };
+    });
+    return res.committed;
+  }
+  const sala = leerLocal(code);
+  if (sala?.estado?.fase !== 'dibujar') return false;
+  await actualizarSala(code, {
+    'estado/fase': 'adivino',
+    'estado/adivinadorId': jugadorId,
+    'estado/restanteMs': restanteMs,
+  });
+  return true;
 }
 
 // cambios: objeto { 'ruta/en/la/sala': valor, ... }. valor null borra la ruta.

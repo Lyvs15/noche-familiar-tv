@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { actualizarSala, sumarPuntos, listaJugadores } from '../lib/store.js';
+import { actualizarSala, sumarPuntos, listaJugadores, intentarAdivinarPictionary } from '../lib/store.js';
 import { pictionary as banco } from '../data/bank.js';
 import { contenidoGenerado, elegirSinRepetir } from '../lib/gemini.js';
 import { btnPrimario, btnSecundario, btnVerde, btnRojo, Esperando, Temporizador, Confeti } from '../lib/ui.jsx';
@@ -109,9 +109,14 @@ export function PictionaryTV({ code, sala }) {
       </div>
 
       {estado.fase === 'elegir' && (
-        <p className="text-3xl text-center py-16 animate-pop">
-          {dibujante?.nombre} está eligiendo qué dibujar en su celular…
-        </p>
+        <div className="text-center py-12 animate-pop">
+          <p className="text-3xl mb-6">
+            {dibujante?.nombre || 'El dibujante'} está eligiendo qué dibujar en su celular…
+          </p>
+          <button className={btnSecundario} onClick={() => iniciarTurno(code, sala, estado.dibujanteId)}>
+            ⏭️ Saltar turno
+          </button>
+        </div>
       )}
 
       {(estado.fase === 'dibujar' || estado.fase === 'adivino' || estado.fase === 'correcto' || estado.fase === 'tiempo') && (
@@ -120,13 +125,13 @@ export function PictionaryTV({ code, sala }) {
 
       {estado.fase === 'adivino' && (
         <div className="text-center mt-4 animate-pop">
-          <p className="text-6xl font-black text-green-400">¡{adivinador?.nombre} dice que ya sabe!</p>
-          <p className="text-3xl mt-2">Dilo en voz alta 🎤 — el reloj está en pausa.</p>
+          <p className="text-5xl sm:text-6xl font-black text-green-400">¡{adivinador?.nombre} dice que ya sabe!</p>
+          <p className="text-2xl sm:text-3xl mt-2">Dilo en voz alta 🎤 — el reloj está en pausa.</p>
         </div>
       )}
       {estado.fase === 'correcto' && (
         <div className="text-center mt-4 animate-pop">
-          <p className="text-5xl font-black text-green-400">✅ ¡Correcto! Era: {estado.palabra}</p>
+          <p className="text-4xl sm:text-5xl font-black text-green-400">✅ ¡Correcto! Era: {estado.palabra}</p>
           <p className="text-2xl mt-2">+100 pts para {dibujante?.nombre} y {adivinador?.nombre}</p>
           <button className={`${btnPrimario} mt-5`} onClick={() => iniciarTurno(code, sala, estado.dibujanteId)}>
             ▶️ Siguiente turno
@@ -135,7 +140,7 @@ export function PictionaryTV({ code, sala }) {
       )}
       {estado.fase === 'tiempo' && (
         <div className="text-center mt-4 animate-pop">
-          <p className="text-5xl font-black text-amber-300">⏰ ¡Se acabó el tiempo! Era: {estado.palabra}</p>
+          <p className="text-4xl sm:text-5xl font-black text-amber-300">⏰ ¡Se acabó el tiempo! Era: {estado.palabra}</p>
           <button className={`${btnPrimario} mt-5`} onClick={() => iniciarTurno(code, sala, estado.dibujanteId)}>
             ▶️ Siguiente turno
           </button>
@@ -182,14 +187,10 @@ export function PictionaryJugador({ code, sala, jugadorId }) {
     if (estado.fase === 'dibujar') {
       return (
         <button
-          className="w-full h-[70dvh] rounded-3xl bg-green-500 text-white text-6xl font-black shadow-2xl active:scale-95 touch-manipulation"
+          className="w-full h-[70dvh] rounded-3xl bg-green-600 text-white text-6xl font-black shadow-2xl active:scale-95 touch-manipulation"
           onClick={() => {
             navigator.vibrate?.(120);
-            actualizarSala(code, {
-              'estado/fase': 'adivino',
-              'estado/adivinadorId': jugadorId,
-              'estado/restanteMs': Math.max(0, (estado.terminaEn || Date.now()) - Date.now()),
-            });
+            intentarAdivinarPictionary(code, jugadorId, estado.terminaEn);
           }}
         >
           ¡YA SÉ! 🙋
@@ -278,8 +279,10 @@ export function PictionaryJugador({ code, sala, jugadorId }) {
         }}
         onPointerMove={(e) => {
           if (!trazoActual.current) return;
-          trazoActual.current.datos.puntos.push(posicion(e));
-          if (Date.now() - ultimoEnvio.current > 90) {
+          if (trazoActual.current.datos.puntos.length < 250) {
+            trazoActual.current.datos.puntos.push(posicion(e));
+          }
+          if (Date.now() - ultimoEnvio.current > 120) {
             ultimoEnvio.current = Date.now();
             enviarTrazo();
           }

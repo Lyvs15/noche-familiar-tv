@@ -19,6 +19,7 @@ export default function Join() {
   const [jugadorId, setJugadorId] = useState(null);
   const [sala, setSala] = useState(null);
   const [error, setError] = useState('');
+  const [entrando, setEntrando] = useState(false);
 
   // Si este celular ya estaba en la sala, recupera su identidad.
   useEffect(() => {
@@ -48,50 +49,59 @@ export default function Join() {
   }, [jugadorId, code]);
 
   const unirse = async () => {
+    if (entrando) return;
     setError('');
     const codigo = code.trim().toUpperCase();
     const nombreLimpio = nombre.trim().slice(0, 24);
     if (codigo.length !== 4) return setError('Escribe el código de 4 letras que se ve en la TV.');
     if (!nombreLimpio) return setError('Escribe tu nombre.');
-    const existente = await leerSala(codigo);
-    if (!existente) {
-      return setError('No encontramos esa sala. Revisa el código o pide que abran la Vista TV en la tablet.');
-    }
+    setEntrando(true);
+    try {
+      const existente = await leerSala(codigo);
+      if (!existente) {
+        setError('No encontramos esa sala. Revisa el código o pide que abran la Vista TV en la tablet.');
+        return;
+      }
 
-    // Recuperar identidad si este dispositivo o el mismo nombre ya estaban en la sala (sin duplicar).
-    const guardado = localStorage.getItem(`nftv-jugador-${codigo}`);
-    const claveNombre = normalizarNombre(nombreLimpio);
-    const coincidencia = Object.entries(existente.jugadores || {}).find(
-      ([id, j]) => id === guardado || normalizarNombre(j?.nombre || '') === claveNombre,
-    );
+      // Recuperar identidad si este dispositivo o el mismo nombre ya estaban en la sala (sin duplicar).
+      const guardado = localStorage.getItem(`nftv-jugador-${codigo}`);
+      const claveNombre = normalizarNombre(nombreLimpio);
+      const coincidencia = Object.entries(existente.jugadores || {}).find(
+        ([id, j]) => id === guardado || normalizarNombre(j?.nombre || '') === claveNombre,
+      );
 
-    if (coincidencia) {
-      const [idExistente, datosExistentes] = coincidencia;
+      if (coincidencia) {
+        const [idExistente, datosExistentes] = coincidencia;
+        await actualizarSala(codigo, {
+          [`jugadores/${idExistente}`]: {
+            ...datosExistentes,
+            nombre: nombreLimpio,
+            equipo,
+          },
+        });
+        localStorage.setItem(`nftv-jugador-${codigo}`, idExistente);
+        setCode(codigo);
+        setJugadorId(idExistente);
+        return;
+      }
+
+      const id = `j${Date.now()}${Math.floor(Math.random() * 9999)}`;
       await actualizarSala(codigo, {
-        [`jugadores/${idExistente}`]: {
-          ...datosExistentes,
+        [`jugadores/${id}`]: {
           nombre: nombreLimpio,
           equipo,
+          puntos: 0,
+          entroEn: Date.now(),
         },
       });
-      localStorage.setItem(`nftv-jugador-${codigo}`, idExistente);
+      localStorage.setItem(`nftv-jugador-${codigo}`, id);
       setCode(codigo);
-      setJugadorId(idExistente);
-      return;
+      setJugadorId(id);
+    } catch {
+      setError('No pudimos conectarnos. Revisa tu internet e intenta otra vez.');
+    } finally {
+      setEntrando(false);
     }
-
-    const id = `j${Date.now()}${Math.floor(Math.random() * 9999)}`;
-    await actualizarSala(codigo, {
-      [`jugadores/${id}`]: {
-        nombre: nombreLimpio,
-        equipo,
-        puntos: 0,
-        entroEn: Date.now(),
-      },
-    });
-    localStorage.setItem(`nftv-jugador-${codigo}`, id);
-    setCode(codigo);
-    setJugadorId(id);
   };
 
   if (!jugadorId || !sala) {
@@ -134,8 +144,8 @@ export default function Join() {
           </button>
         </div>
         {error && <p className="bg-red-700 text-white rounded-2xl p-4 text-2xl font-bold mb-4">{error}</p>}
-        <button className={`${btnPrimario} w-full !text-4xl !min-h-[88px]`} onClick={unirse}>
-          🎉 ¡Entrar a jugar!
+        <button className={`${btnPrimario} w-full !text-4xl !min-h-[88px]`} disabled={entrando} onClick={unirse}>
+          {entrando ? '⏳ Entrando…' : '🎉 ¡Entrar a jugar!'}
         </button>
       </div>
     );

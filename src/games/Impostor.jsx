@@ -210,12 +210,12 @@ export function ImpostorTV({ code, sala }) {
               </span>
             ))}
           </div>
-          <button className={btnPrimario} disabled={listos < jugadores.length}
+          <button className={btnPrimario} disabled={listos < 1}
             onClick={() => actualizarSala(code, {
               'estado/fase': 'debate', 'estado/turnoIdx': 0,
               'estado/debateHasta': Date.now() + 180000,
             })}>
-            🗣️ Todos listos ({listos}/{jugadores.length}): ¡a dar pistas!
+            🗣️ {listos >= jugadores.length ? 'Todos listos' : `Iniciar ya`} ({listos}/{jugadores.length}): ¡a dar pistas!
           </button>
         </>
       )}

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import {
   suscribirSala, crearSala, actualizarSala, leerSala, salaNueva,
-  codigoAleatorio, listaJugadores, firebaseListo, expulsarJugador,
+  codigoAleatorio, codigoLibreAleatorio, listaJugadores, firebaseListo, expulsarJugador,
 } from '../lib/store.js';
 import { Marcador, btnPrimario, btnSecundario, Icono, BannerConexion, GuirnaldaNavidad } from '../lib/ui.jsx';
 import { sonido } from '../lib/audio.js';
@@ -87,27 +87,55 @@ export default function TV() {
     return elegido;
   });
   const [sala, setSala] = useState(null);
+  const [errorCarga, setErrorCarga] = useState('');
 
   useEffect(() => {
     let activo = true;
+    setErrorCarga('');
     (async () => {
-      const existente = await leerSala(code);
-      if (!existente) await crearSala(code, salaNueva(code));
+      try {
+        const existente = await leerSala(code);
+        if (!existente) await crearSala(code, salaNueva(code));
+      } catch {
+        if (activo) setErrorCarga('No pudimos conectar con el servidor. Revisa el internet de la tablet e intenta otra vez.');
+      }
     })();
     const cancelar = suscribirSala(code, (s) => { if (activo) setSala(s); });
     return () => { activo = false; cancelar(); };
   }, [code]);
 
+  const enlaceBase = useMemo(
+    () => `${window.location.origin}${window.location.pathname}`,
+    [],
+  );
   const enlaceUnion = useMemo(
-    () => `${window.location.origin}${window.location.pathname}#/join?room=${code}`,
-    [code],
+    () => `${enlaceBase}#/join?room=${code}`,
+    [enlaceBase, code],
   );
   const enlaceWhatsApp = `https://wa.me/?text=${encodeURIComponent(
-    `🎲 ¡Noche Familiar TV! Únete al juego desde tu celular, sin instalar nada: ${enlaceUnion} (sala ${code})`,
+    `🎄 ¡Noche Familiar TV! Únete a nuestra sala desde tu celular, sin instalar nada: ${enlaceUnion} (sala ${code})`,
+  )}`;
+  const enlaceOtraFamilia = `https://wa.me/?text=${encodeURIComponent(
+    `🎄 ¡Felices Fiestas! Les comparto Noche Familiar TV para jugar en familia desde la TV y los celulares sin instalar nada. Abran su propia sala aquí: ${enlaceBase}`,
   )}`;
 
   if (!sala) {
-    return <div className="min-h-screen bg-slate-900 text-white grid place-items-center text-4xl font-black">Creando sala…</div>;
+    return (
+      <div className="fondo-expresivo min-h-screen text-m3-onSurface grid place-items-center p-6 text-center">
+        <div>
+          <p className="text-6xl mb-4">🎄</p>
+          <p className="display text-4xl mb-4">{errorCarga ? 'Sin conexión' : 'Creando sala…'}</p>
+          {errorCarga && (
+            <>
+              <p className="text-2xl text-m3-onSurfaceVariant mb-6 max-w-xl">{errorCarga}</p>
+              <button className={btnPrimario} onClick={() => window.location.reload()}>
+                🔄 Reintentar
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    );
   }
 
   const jugadores = listaJugadores(sala);
@@ -142,9 +170,12 @@ export default function TV() {
             onClick={() => document.documentElement.requestFullscreen?.().catch(() => {})}>
             ⛶ Pantalla completa
           </button>
-          <button className={btnSecundario} onClick={() => {
+          <a href={enlaceOtraFamilia} target="_blank" rel="noreferrer" className={`${btnSecundario} inline-flex items-center`}>
+            🎁 Invitar a otra familia
+          </a>
+          <button className={btnSecundario} onClick={async () => {
             if (!window.confirm('¿Crear una sala nueva? Los jugadores tendrán que escanear el QR otra vez y el marcador empieza en cero.')) return;
-            const nuevo = codigoAleatorio();
+            const nuevo = await codigoLibreAleatorio();
             localStorage.setItem('nftv-sala-tv', nuevo);
             setSala(null);
             setCode(nuevo);

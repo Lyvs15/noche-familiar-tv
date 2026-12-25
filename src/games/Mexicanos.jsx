@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { actualizarSala, sumarPuntosEquipo, listaJugadores, marcaServidor } from '../lib/store.js';
+import { actualizarSala, sumarPuntosEquipo, listaJugadores, intentarTimbre } from '../lib/store.js';
 import { mexicanos as banco } from '../data/bank.js';
 import { contenidoGenerado, elegirSinRepetir } from '../lib/gemini.js';
 import { btnPrimario, btnSecundario, btnRojo, Icono, Esperando, Confeti } from '../lib/ui.jsx';
@@ -299,13 +299,8 @@ export function MexicanosJugador({ code, sala, jugadorId }) {
         style={{ touchAction: 'manipulation' }}
         onClick={() => {
           navigator.vibrate?.([80, 40, 80]);
-          // serverTimestamp() desempata en el servidor de Firebase:
-          // solo el primer toque queda registrado.
           if (!yaTocoAlguien) {
-            actualizarSala(code, {
-              'estado/timbre': { jugadorId, equipo: yo?.equipo || 'A', en: marcaServidor() },
-              'estado/turnoEquipo': yo?.equipo || 'A',
-            });
+            intentarTimbre(code, jugadorId, yo?.equipo || 'A');
           }
         }}
       >
