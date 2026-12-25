@@ -10,19 +10,21 @@ import './index.css';
 // index.html y el enrutamiento ocurre en el navegador.
 function Inicio() {
   return (
-    <div className="min-h-[100dvh] bg-gradient-to-b from-indigo-950 to-slate-900 text-white grid place-items-center p-6">
-      <div className="text-center max-w-2xl">
-        <p className="text-7xl mb-4">🎲🍿</p>
-        <h1 className="text-6xl font-black mb-4">Noche Familiar TV</h1>
-        <p className="text-3xl text-slate-200 mb-8">
+    <div className="fondo-expresivo min-h-[100dvh] text-m3-onSurface grid place-items-center p-6">
+      <div className="text-center max-w-2xl animate-rise">
+        <div className="shape-cookie bg-m3-primaryContainer text-m3-onPrimaryContainer w-32 h-32 mx-auto grid place-items-center animate-floaty mb-5">
+          <span className="material-symbols-rounded text-7xl" aria-hidden="true">casino</span>
+        </div>
+        <h1 className="display text-6xl mb-4">Noche Familiar <span className="text-m3-primary">TV</span></h1>
+        <p className="text-3xl text-m3-onSurfaceVariant mb-8">
           Juegos para toda la familia: la tablet se transmite a la TV
           y cada quien juega desde su celular, sin instalar nada.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Link to="/tv" className="bg-amber-400 text-slate-900 rounded-3xl px-6 py-6 text-3xl font-black shadow-2xl">
+          <Link to="/tv" className="bg-m3-primary text-m3-onPrimary rounded-full px-6 py-6 text-3xl font-extrabold tracking-tight shadow-2xl active:scale-95 hover:scale-[1.02] transition-transform duration-300 [transition-timing-function:cubic-bezier(.34,1.56,.64,1)] touch-manipulation">
             📺 Soy la TV (tablet)
           </Link>
-          <Link to="/join" className="bg-green-500 text-white rounded-3xl px-6 py-6 text-3xl font-black shadow-2xl">
+          <Link to="/join" className="bg-m3-tertiaryContainer text-m3-onTertiaryContainer rounded-full px-6 py-6 text-3xl font-extrabold tracking-tight shadow-2xl active:scale-95 hover:scale-[1.02] transition-transform duration-300 [transition-timing-function:cubic-bezier(.34,1.56,.64,1)] touch-manipulation">
             📱 Soy jugador (celular)
           </Link>
         </div>
