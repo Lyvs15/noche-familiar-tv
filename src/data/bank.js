@@ -1,4 +1,4 @@
-// Banco inicial de contenido: 25 elementos por juego (100 en total).
+// Banco inicial de contenido: 50+ elementos por juego y 10 categorías en El Impostor.
 // Para ampliarlo, agrega objetos con un id único; el generador con IA
 // (botón en la Vista TV) también puede crear más al instante.
 
@@ -127,8 +127,144 @@ export const pictionary = [
     "id": "pic-25",
     "palabra": "Castillo",
     "categoria": "Lugar"
+  },
+  {
+    "id": "pic-26",
+    "palabra": "Tamal",
+    "categoria": "Comida"
+  },
+  {
+    "id": "pic-27",
+    "palabra": "Ponche navideño",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "pic-28",
+    "palabra": "Muñeco de nieve",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "pic-29",
+    "palabra": "Santa Claus",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "pic-30",
+    "palabra": "Rosca de Reyes",
+    "categoria": "Fiesta"
+  },
+  {
+    "id": "pic-31",
+    "palabra": "Elote con chile",
+    "categoria": "Comida"
+  },
+  {
+    "id": "pic-32",
+    "palabra": "Churro",
+    "categoria": "Comida"
+  },
+  {
+    "id": "pic-33",
+    "palabra": "Molcajete",
+    "categoria": "Cocina"
+  },
+  {
+    "id": "pic-34",
+    "palabra": "Comal",
+    "categoria": "Cocina"
+  },
+  {
+    "id": "pic-35",
+    "palabra": "Lotería mexicana",
+    "categoria": "Juego"
+  },
+  {
+    "id": "pic-36",
+    "palabra": "Trompo",
+    "categoria": "Juego"
+  },
+  {
+    "id": "pic-37",
+    "palabra": "Balero",
+    "categoria": "Juego"
+  },
+  {
+    "id": "pic-38",
+    "palabra": "Trajinera",
+    "categoria": "Transporte"
+  },
+  {
+    "id": "pic-39",
+    "palabra": "Pirámide",
+    "categoria": "Lugar"
+  },
+  {
+    "id": "pic-40",
+    "palabra": "Ajolote",
+    "categoria": "Animal"
+  },
+  {
+    "id": "pic-41",
+    "palabra": "Colibrí",
+    "categoria": "Animal"
+  },
+  {
+    "id": "pic-42",
+    "palabra": "Águila",
+    "categoria": "Animal"
+  },
+  {
+    "id": "pic-43",
+    "palabra": "Gato",
+    "categoria": "Animal"
+  },
+  {
+    "id": "pic-44",
+    "palabra": "Trompeta",
+    "categoria": "Música"
+  },
+  {
+    "id": "pic-45",
+    "palabra": "Acordeón",
+    "categoria": "Música"
+  },
+  {
+    "id": "pic-46",
+    "palabra": "Hamaca",
+    "categoria": "Objeto"
+  },
+  {
+    "id": "pic-47",
+    "palabra": "Lentes de sol",
+    "categoria": "Ropa"
+  },
+  {
+    "id": "pic-48",
+    "palabra": "Botas vaqueras",
+    "categoria": "Ropa"
+  },
+  {
+    "id": "pic-49",
+    "palabra": "Bombero",
+    "categoria": "Profesión"
+  },
+  {
+    "id": "pic-50",
+    "palabra": "Panadero",
+    "categoria": "Profesión"
+  },
+  {
+    "id": "pic-51",
+    "palabra": "Estrella de Belén",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "pic-52",
+    "palabra": "Regalo con moño",
+    "categoria": "Navidad"
   }
 ];
+
 export const conocemos = [
   {
     "id": "con-1",
@@ -229,8 +365,117 @@ export const conocemos = [
   {
     "id": "con-25",
     "pregunta": "¿Quién ganaría una carrera de costales?"
+  },
+  {
+    "id": "con-26",
+    "pregunta": "¿Quién siempre llega tarde a las reuniones familiares?"
+  },
+  {
+    "id": "con-27",
+    "pregunta": "¿Quién se acaba primero el recalentado de Navidad?"
+  },
+  {
+    "id": "con-28",
+    "pregunta": "¿Quién canta más fuerte en el karaoke familiar?"
+  },
+  {
+    "id": "con-29",
+    "pregunta": "¿Quién es el mejor contando chistes (aunque sean malos)?"
+  },
+  {
+    "id": "con-30",
+    "pregunta": "¿A quién le da más miedo ver películas de terror?"
+  },
+  {
+    "id": "con-31",
+    "pregunta": "¿Quién tarda más en arreglarse para salir?"
+  },
+  {
+    "id": "con-32",
+    "pregunta": "¿Quién guarda los botes de crema para poner frijoles?"
+  },
+  {
+    "id": "con-33",
+    "pregunta": "¿Quién es más probable que se quede dormido viendo una película?"
+  },
+  {
+    "id": "con-34",
+    "pregunta": "¿Quién siempre pide \"solo una probadita\" y se come la mitad?"
+  },
+  {
+    "id": "con-35",
+    "pregunta": "¿Quién manda más cadenas y buenos días por WhatsApp?"
+  },
+  {
+    "id": "con-36",
+    "pregunta": "¿Quién baila mejor cumbia en las fiestas?"
+  },
+  {
+    "id": "con-37",
+    "pregunta": "¿Quién se sabe más canciones de Luis Miguel o Juan Gabriel?"
+  },
+  {
+    "id": "con-38",
+    "pregunta": "¿Quién es el más competitivo en los juegos de mesa?"
+  },
+  {
+    "id": "con-39",
+    "pregunta": "¿Quién siempre olvida dónde dejó las llaves o el celular?"
+  },
+  {
+    "id": "con-40",
+    "pregunta": "¿Quién cocina el plato más rico de toda la familia?"
+  },
+  {
+    "id": "con-41",
+    "pregunta": "¿Quién es más probable que adopte otro perro o gato?"
+  },
+  {
+    "id": "con-42",
+    "pregunta": "¿Quién nunca se pierde un chisme familiar?"
+  },
+  {
+    "id": "con-43",
+    "pregunta": "¿Quién abre sus regalos de Navidad más rápido?"
+  },
+  {
+    "id": "con-44",
+    "pregunta": "¿Quién hace las mejores salsas picantes?"
+  },
+  {
+    "id": "con-45",
+    "pregunta": "¿Quién siempre quiere tomar la foto grupal?"
+  },
+  {
+    "id": "con-46",
+    "pregunta": "¿Quién es más probable que se ría en un momento serio?"
+  },
+  {
+    "id": "con-47",
+    "pregunta": "¿Quién le pone limón y salsa a absolutamente todo?"
+  },
+  {
+    "id": "con-48",
+    "pregunta": "¿Quién sobrevive más tiempo sin internet ni celular?"
+  },
+  {
+    "id": "con-49",
+    "pregunta": "¿Quién siempre dice \"ya nos vamos\" y se queda una hora más?"
+  },
+  {
+    "id": "con-50",
+    "pregunta": "¿Quién tiene la risa más contagiosa de la sala?"
+  },
+  {
+    "id": "con-51",
+    "pregunta": "¿Qué haría [Nombre] si se ganara la lotería hoy?"
+  },
+  {
+    "id": "con-52",
+    "pregunta": "¿Quién conoce mejor los gustos de [Nombre]?"
   }
 ];
+
 export const millonario = [
   {
     "id": "mil-1",
@@ -506,8 +751,295 @@ export const millonario = [
       "4"
     ],
     "correcta": 0
+  },
+  {
+    "id": "mil-26",
+    "pregunta": "¿En qué estado de México está la zona arqueológica de Chichén Itzá?",
+    "opciones": [
+      "Yucatán",
+      "Quintana Roo",
+      "Chiapas",
+      "Oaxaca"
+    ],
+    "correcta": 0
+  },
+  {
+    "id": "mil-27",
+    "pregunta": "¿Qué flor mexicana es símbolo tradicional de la Navidad en todo el mundo?",
+    "opciones": [
+      "Cempasúchil",
+      "Nochebuena",
+      "Dalia",
+      "Bugambilia"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-28",
+    "pregunta": "¿Cuántos picos tiene tradicionalmente una piñata navideña mexicana?",
+    "opciones": [
+      "5",
+      "6",
+      "7",
+      "9"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-30",
+    "pregunta": "¿Qué planeta es conocido como el \"Planeta Rojo\"?",
+    "opciones": [
+      "Venus",
+      "Júpiter",
+      "Marte",
+      "Saturno"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-31",
+    "pregunta": "¿Quién pintó el famoso cuadro \"La noche estrellada\"?",
+    "opciones": [
+      "Pablo Picasso",
+      "Vincent van Gogh",
+      "Diego Rivera",
+      "Salvador Dalí"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-32",
+    "pregunta": "¿Cuál es el ingrediente principal del guacamole?",
+    "opciones": [
+      "Tomate verde",
+      "Aguacate",
+      "Calabaza",
+      "Nopal"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-33",
+    "pregunta": "¿En qué año llegó el ser humano por primera vez a la Luna?",
+    "opciones": [
+      "1959",
+      "1965",
+      "1969",
+      "1974"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-34",
+    "pregunta": "¿Cuál es el animal terrestre más rápido del mundo?",
+    "opciones": [
+      "León",
+      "Guepardo",
+      "Caballo",
+      "Venado"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-35",
+    "pregunta": "¿Qué instrumento musical toca tradicionalmente un mariachi para dar los bajos?",
+    "opciones": [
+      "Guitarrón",
+      "Bajo eléctrico",
+      "Contrabajo",
+      "Arpa"
+    ],
+    "correcta": 0
+  },
+  {
+    "id": "mil-36",
+    "pregunta": "¿Cuántos huesos tiene aproximadamente el cuerpo humano adulto?",
+    "opciones": [
+      "156",
+      "206",
+      "256",
+      "306"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-37",
+    "pregunta": "¿Cuál es la capital de Japón?",
+    "opciones": [
+      "Kioto",
+      "Osaka",
+      "Tokio",
+      "Seúl"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-38",
+    "pregunta": "¿Qué cantante mexicano es conocido como \"El Divo de Juárez\"?",
+    "opciones": [
+      "Vicente Fernández",
+      "Juan Gabriel",
+      "José José",
+      "Marco Antonio Solís"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-39",
+    "pregunta": "¿Qué océano baña las costas de Acapulco y Mazatlán?",
+    "opciones": [
+      "Atlántico",
+      "Índico",
+      "Pacífico",
+      "Ártico"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-40",
+    "pregunta": "¿En qué fecha se celebran las Posadas en México?",
+    "opciones": [
+      "Del 1 al 9 de diciembre",
+      "Del 16 al 24 de diciembre",
+      "Del 20 al 28 de diciembre",
+      "Del 24 al 31 de diciembre"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-41",
+    "pregunta": "¿Cuál es el metal más ligero que se usa mucho en latas de refresco?",
+    "opciones": [
+      "Hierro",
+      "Cobre",
+      "Aluminio",
+      "Plomo"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-42",
+    "pregunta": "¿Qué escritor mexicano ganó el Premio Nobel de Literatura en 1990?",
+    "opciones": [
+      "Juan Rulfo",
+      "Carlos Fuentes",
+      "Octavio Paz",
+      "Alfonso Reyes"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-43",
+    "pregunta": "¿Cuántos jugadores de un mismo equipo hay en la cancha en un partido de fútbol?",
+    "opciones": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-44",
+    "pregunta": "¿Qué país regaló la Estatua de la Libertad a Estados Unidos?",
+    "opciones": [
+      "Inglaterra",
+      "España",
+      "Francia",
+      "Italia"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-45",
+    "pregunta": "¿Cuál es la moneda oficial de Brasil?",
+    "opciones": [
+      "Peso",
+      "Real",
+      "Sol",
+      "Bolívar"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-46",
+    "pregunta": "¿Qué gas necesitan las plantas para hacer la fotosíntesis?",
+    "opciones": [
+      "Oxígeno",
+      "Nitrógeno",
+      "Dióxido de carbono",
+      "Helio"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-47",
+    "pregunta": "¿Cuál es la montaña más alta de México?",
+    "opciones": [
+      "Popocatépetl",
+      "Iztaccíhuatl",
+      "Pico de Orizaba",
+      "Nevado de Toluca"
+    ],
+    "correcta": 2
+  },
+  {
+    "id": "mil-48",
+    "pregunta": "¿Qué película animada de Pixar está inspirada en el Día de Muertos?",
+    "opciones": [
+      "Encanto",
+      "Coco",
+      "El Libro de la Vida",
+      "Luca"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-50",
+    "pregunta": "¿Qué fruta se usa tradicionalmente para darle sabor al agua de jamaica?",
+    "opciones": [
+      "Una flor seca",
+      "Una raíz",
+      "Una baya",
+      "Una semilla"
+    ],
+    "correcta": 0
+  },
+  {
+    "id": "mil-51",
+    "pregunta": "¿En qué ciudad de México se encuentra el famoso Teatro Juárez?",
+    "opciones": [
+      "Guadalajara",
+      "Guanajuato",
+      "Morelia",
+      "Puebla"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-52",
+    "pregunta": "¿Qué ave aparece en el Escudo Nacional de México?",
+    "opciones": [
+      "Cóndor",
+      "Águila real",
+      "Halcón",
+      "Quetzal"
+    ],
+    "correcta": 1
+  },
+  {
+    "id": "mil-53",
+    "pregunta": "¿Cuál es el estado más grande de México por territorio?",
+    "opciones": [
+      "Sonora",
+      "Coahuila",
+      "Chihuahua",
+      "Jalisco"
+    ],
+    "correcta": 2
   }
 ];
+
 export const mexicanos = [
   {
     "id": "mex-1",
@@ -1186,68 +1718,1294 @@ export const mexicanos = [
         "puntos": 8
       }
     ]
+  },
+  {
+    "id": "mex-26",
+    "pregunta": "Menciona algo que no puede faltar en la cena de Navidad en México",
+    "respuestas": [
+      {
+        "texto": "Pavo / Pierna",
+        "puntos": 32
+      },
+      {
+        "texto": "Ponche",
+        "puntos": 24
+      },
+      {
+        "texto": "Tamales",
+        "puntos": 18
+      },
+      {
+        "texto": "Romeritos / Bacalao",
+        "puntos": 14
+      },
+      {
+        "texto": "Ensalada de manzana",
+        "puntos": 12
+      }
+    ]
+  },
+  {
+    "id": "mex-27",
+    "pregunta": "Menciona algo que te regalan en un intercambio y finges que te gustó",
+    "respuestas": [
+      {
+        "texto": "Taza",
+        "puntos": 34
+      },
+      {
+        "texto": "Calcetines",
+        "puntos": 26
+      },
+      {
+        "texto": "Chocolates",
+        "puntos": 16
+      },
+      {
+        "texto": "Bufanda / Suéter",
+        "puntos": 14
+      },
+      {
+        "texto": "Perfume barato",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-28",
+    "pregunta": "Menciona una frase clásica de mamá mexicana",
+    "respuestas": [
+      {
+        "texto": "Si voy y lo encuentro…",
+        "puntos": 32
+      },
+      {
+        "texto": "Ponte suéter",
+        "puntos": 24
+      },
+      {
+        "texto": "No soy tu sirvienta",
+        "puntos": 18
+      },
+      {
+        "texto": "Aquí no es hotel",
+        "puntos": 14
+      },
+      {
+        "texto": "Mientras vivas en esta casa",
+        "puntos": 12
+      }
+    ]
+  },
+  {
+    "id": "mex-29",
+    "pregunta": "Menciona un antojito que compras en la calle por la noche",
+    "respuestas": [
+      {
+        "texto": "Tacos",
+        "puntos": 38
+      },
+      {
+        "texto": "Elotes / Esquites",
+        "puntos": 24
+      },
+      {
+        "texto": "Quesadillas",
+        "puntos": 16
+      },
+      {
+        "texto": "Hot dogs / Hamburguesas",
+        "puntos": 12
+      },
+      {
+        "texto": "Churros",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-30",
+    "pregunta": "Menciona algo que llevas cuando vas a la playa",
+    "respuestas": [
+      {
+        "texto": "Bloqueador solar",
+        "puntos": 30
+      },
+      {
+        "texto": "Traje de baño",
+        "puntos": 26
+      },
+      {
+        "texto": "Toalla",
+        "puntos": 18
+      },
+      {
+        "texto": "Lentes de sol",
+        "puntos": 14
+      },
+      {
+        "texto": "Chanclas",
+        "puntos": 12
+      }
+    ]
+  },
+  {
+    "id": "mex-31",
+    "pregunta": "Menciona un sabor clásico de agua fresca en México",
+    "respuestas": [
+      {
+        "texto": "Horchata",
+        "puntos": 34
+      },
+      {
+        "texto": "Jamaica",
+        "puntos": 30
+      },
+      {
+        "texto": "Limón",
+        "puntos": 18
+      },
+      {
+        "texto": "Tamarindo",
+        "puntos": 12
+      },
+      {
+        "texto": "Sandía",
+        "puntos": 6
+      }
+    ]
+  },
+  {
+    "id": "mex-32",
+    "pregunta": "Menciona algo que siempre se pierde en la casa",
+    "respuestas": [
+      {
+        "texto": "Las llaves",
+        "puntos": 32
+      },
+      {
+        "texto": "El control de la TV",
+        "puntos": 28
+      },
+      {
+        "texto": "El celular",
+        "puntos": 18
+      },
+      {
+        "texto": "Los lentes",
+        "puntos": 12
+      },
+      {
+        "texto": "Un calcetín",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-33",
+    "pregunta": "Menciona un pan dulce mexicano favorito",
+    "respuestas": [
+      {
+        "texto": "Concha",
+        "puntos": 40
+      },
+      {
+        "texto": "Cuernito",
+        "puntos": 20
+      },
+      {
+        "texto": "Dona",
+        "puntos": 16
+      },
+      {
+        "texto": "Oreja",
+        "puntos": 14
+      },
+      {
+        "texto": "Mantecada",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-34",
+    "pregunta": "Menciona algo que haces cuando se va la luz",
+    "respuestas": [
+      {
+        "texto": "Prender la linterna del celular",
+        "puntos": 34
+      },
+      {
+        "texto": "Buscar velas",
+        "puntos": 24
+      },
+      {
+        "texto": "Asomarse a ver si los vecinos tienen",
+        "puntos": 20
+      },
+      {
+        "texto": "Platicar en familia",
+        "puntos": 12
+      },
+      {
+        "texto": "Dormirse",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-35",
+    "pregunta": "Menciona una excusa para no ir a una fiesta",
+    "respuestas": [
+      {
+        "texto": "Me siento mal / Estoy enfermo",
+        "puntos": 34
+      },
+      {
+        "texto": "Tengo mucho trabajo",
+        "puntos": 24
+      },
+      {
+        "texto": "No tengo dinero",
+        "puntos": 18
+      },
+      {
+        "texto": "Tengo otro compromiso",
+        "puntos": 14
+      },
+      {
+        "texto": "Estoy muy cansado",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-36",
+    "pregunta": "Menciona algo que hay en la guantera de casi cualquier carro",
+    "respuestas": [
+      {
+        "texto": "Papeles / Seguro",
+        "puntos": 36
+      },
+      {
+        "texto": "Servilletas",
+        "puntos": 22
+      },
+      {
+        "texto": "Lentes de sol",
+        "puntos": 16
+      },
+      {
+        "texto": "Cargador / Cable",
+        "puntos": 14
+      },
+      {
+        "texto": "Pluma / Monedas",
+        "puntos": 12
+      }
+    ]
+  },
+  {
+    "id": "mex-37",
+    "pregunta": "Menciona un ingrediente que lleva un buen taco",
+    "respuestas": [
+      {
+        "texto": "Salsa",
+        "puntos": 32
+      },
+      {
+        "texto": "Limón",
+        "puntos": 26
+      },
+      {
+        "texto": "Cilantro",
+        "puntos": 18
+      },
+      {
+        "texto": "Cebolla",
+        "puntos": 16
+      },
+      {
+        "texto": "Sal",
+        "puntos": 8
+      }
+    ]
+  },
+  {
+    "id": "mex-38",
+    "pregunta": "Menciona algo que haces mientras esperas en la fila del banco",
+    "respuestas": [
+      {
+        "texto": "Ver el celular",
+        "puntos": 46
+      },
+      {
+        "texto": "Quejarte de lo lento",
+        "puntos": 20
+      },
+      {
+        "texto": "Ver la hora",
+        "puntos": 14
+      },
+      {
+        "texto": "Platicar con alguien",
+        "puntos": 12
+      },
+      {
+        "texto": "Escuchar música",
+        "puntos": 8
+      }
+    ]
+  },
+  {
+    "id": "mex-39",
+    "pregunta": "Menciona una fruta que lleva el ponche navideño",
+    "respuestas": [
+      {
+        "texto": "Tejocote",
+        "puntos": 30
+      },
+      {
+        "texto": "Caña",
+        "puntos": 26
+      },
+      {
+        "texto": "Guayaba",
+        "puntos": 22
+      },
+      {
+        "texto": "Manzana",
+        "puntos": 14
+      },
+      {
+        "texto": "Ciruela pasa",
+        "puntos": 8
+      }
+    ]
+  },
+  {
+    "id": "mex-40",
+    "pregunta": "Menciona algo que nunca falta en una carne asada",
+    "respuestas": [
+      {
+        "texto": "Carne / Arrachera",
+        "puntos": 34
+      },
+      {
+        "texto": "Carbón",
+        "puntos": 22
+      },
+      {
+        "texto": "Tortillas",
+        "puntos": 18
+      },
+      {
+        "texto": "Salsa / Guacamole",
+        "puntos": 16
+      },
+      {
+        "texto": "Cebollitas / Cerveza",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-41",
+    "pregunta": "Menciona un juego de mesa clásico en familia",
+    "respuestas": [
+      {
+        "texto": "Lotería",
+        "puntos": 34
+      },
+      {
+        "texto": "UNO",
+        "puntos": 26
+      },
+      {
+        "texto": "Turista / Monopoly",
+        "puntos": 18
+      },
+      {
+        "texto": "Dominó",
+        "puntos": 12
+      },
+      {
+        "texto": "Serpientes y escaleras",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-42",
+    "pregunta": "Menciona algo que compras en el cine antes de entrar",
+    "respuestas": [
+      {
+        "texto": "Palomitas",
+        "puntos": 46
+      },
+      {
+        "texto": "Refresco",
+        "puntos": 24
+      },
+      {
+        "texto": "Nachos",
+        "puntos": 14
+      },
+      {
+        "texto": "Chocolates / Dulces",
+        "puntos": 10
+      },
+      {
+        "texto": "Hot dog",
+        "puntos": 6
+      }
+    ]
+  },
+  {
+    "id": "mex-43",
+    "pregunta": "Menciona un remedio casero de la abuela para el resfriado",
+    "respuestas": [
+      {
+        "texto": "Té con limón y miel",
+        "puntos": 36
+      },
+      {
+        "texto": "Caldo de pollo",
+        "puntos": 28
+      },
+      {
+        "texto": "Vick VapoRub",
+        "puntos": 20
+      },
+      {
+        "texto": "Vaporizaciones",
+        "puntos": 10
+      },
+      {
+        "texto": "Ajo con miel",
+        "puntos": 6
+      }
+    ]
+  },
+  {
+    "id": "mex-44",
+    "pregunta": "Menciona algo que la gente hace el 31 de diciembre a medianoche",
+    "respuestas": [
+      {
+        "texto": "Comer 12 uvas",
+        "puntos": 40
+      },
+      {
+        "texto": "Abrazarse / Desear Feliz Año",
+        "puntos": 26
+      },
+      {
+        "texto": "Brindar",
+        "puntos": 16
+      },
+      {
+        "texto": "Salir con maletas",
+        "puntos": 10
+      },
+      {
+        "texto": "Tirar cohetes / Fuegos artificiales",
+        "puntos": 8
+      }
+    ]
+  },
+  {
+    "id": "mex-45",
+    "pregunta": "Menciona un lugar donde no debes hacer ruido",
+    "respuestas": [
+      {
+        "texto": "Biblioteca",
+        "puntos": 34
+      },
+      {
+        "texto": "Cine",
+        "puntos": 24
+      },
+      {
+        "texto": "Iglesia",
+        "puntos": 20
+      },
+      {
+        "texto": "Hospital",
+        "puntos": 14
+      },
+      {
+        "texto": "Museo",
+        "puntos": 8
+      }
+    ]
+  },
+  {
+    "id": "mex-46",
+    "pregunta": "Menciona algo que siempre hay en el refrigerador de una casa mexicana",
+    "respuestas": [
+      {
+        "texto": "Tortillas",
+        "puntos": 28
+      },
+      {
+        "texto": "Salsa",
+        "puntos": 24
+      },
+      {
+        "texto": "Frijoles",
+        "puntos": 20
+      },
+      {
+        "texto": "Leche / Huevos",
+        "puntos": 16
+      },
+      {
+        "texto": "Limones",
+        "puntos": 12
+      }
+    ]
+  },
+  {
+    "id": "mex-47",
+    "pregunta": "Menciona un superhéroe famoso",
+    "respuestas": [
+      {
+        "texto": "Spider-Man",
+        "puntos": 34
+      },
+      {
+        "texto": "Batman",
+        "puntos": 26
+      },
+      {
+        "texto": "Superman",
+        "puntos": 20
+      },
+      {
+        "texto": "Iron Man",
+        "puntos": 12
+      },
+      {
+        "texto": "Chapulín Colorado",
+        "puntos": 8
+      }
+    ]
+  },
+  {
+    "id": "mex-48",
+    "pregunta": "Menciona algo que te hace despertar de buen humor",
+    "respuestas": [
+      {
+        "texto": "Dormir bien / Fin de semana",
+        "puntos": 32
+      },
+      {
+        "texto": "Olor a café",
+        "puntos": 26
+      },
+      {
+        "texto": "Un desayuno rico",
+        "puntos": 20
+      },
+      {
+        "texto": "Música alegre",
+        "puntos": 12
+      },
+      {
+        "texto": "Un mensaje bonito",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-49",
+    "pregunta": "Menciona una canción que ponen en casi todas las bodas mexicanas",
+    "respuestas": [
+      {
+        "texto": "Payaso de Rodeo",
+        "puntos": 38
+      },
+      {
+        "texto": "La Chona",
+        "puntos": 24
+      },
+      {
+        "texto": "El Tucanazo",
+        "puntos": 16
+      },
+      {
+        "texto": "No Rompas Más",
+        "puntos": 12
+      },
+      {
+        "texto": "17 Años",
+        "puntos": 10
+      }
+    ]
+  },
+  {
+    "id": "mex-50",
+    "pregunta": "Menciona algo que te da pena hacer en público",
+    "respuestas": [
+      {
+        "texto": "Caerte / Tropezarte",
+        "puntos": 38
+      },
+      {
+        "texto": "Cantar o bailar solo",
+        "puntos": 24
+      },
+      {
+        "texto": "Hablar por micrófono",
+        "puntos": 16
+      },
+      {
+        "texto": "Que te suene el estómago",
+        "puntos": 12
+      },
+      {
+        "texto": "Equivocarte de persona al saludar",
+        "puntos": 10
+      }
+    ]
   }
 ];
 
-// El Impostor: categorías con palabra secreta y pista parecida.
-// - Modo clásico: el impostor solo ve la categoría.
-// - Modo misterioso: el impostor ve la pista (palabra parecida) y no sabe que lo es.
-const imp = (categoria, emoji, pares) => ({
-  categoria,
-  emoji,
-  palabras: pares.map(([palabra, pista], i) => ({
-    id: `imp-${categoria}-${i + 1}`.toLowerCase().replace(/\s+/g, '-'),
-    palabra,
-    pista,
-  })),
-});
-
 export const impostor = [
-  imp('Comida mexicana', '🌮', [
-    ['Tacos al pastor', 'Tacos de suadero'], ['Pozole', 'Menudo'], ['Tamales', 'Coricos'],
-    ['Chilaquiles', 'Enchiladas'], ['Elote', 'Esquite'], ['Coyotas', 'Empanadas'],
-    ['Birria', 'Barbacoa'], ['Tostadas', 'Sopes'], ['Aguachile', 'Ceviche'],
-    ['Churros', 'Buñuelos'], ['Guacamole', 'Salsa verde'], ['Quesadillas', 'Gorditas'],
-  ]),
-  imp('Animales', '🦁', [
-    ['Perro', 'Lobo'], ['Gato', 'Tigre'], ['Caballo', 'Burro'], ['Elefante', 'Hipopótamo'],
-    ['Pingüino', 'Foca'], ['Águila', 'Halcón'], ['Tiburón', 'Delfín'], ['Mariposa', 'Abeja'],
-    ['Oso', 'Panda'], ['Canguro', 'Koala'], ['Serpiente', 'Lagartija'], ['Búho', 'Murciélago'],
-  ]),
-  imp('Lugares', '📍', [
-    ['Playa', 'Alberca'], ['Mercado', 'Tianguis'], ['Escuela', 'Universidad'],
-    ['Hospital', 'Farmacia'], ['Cine', 'Teatro'], ['Aeropuerto', 'Central de autobuses'],
-    ['Iglesia', 'Catedral'], ['Parque', 'Zoológico'], ['Banco', 'Cajero automático'],
-    ['Gimnasio', 'Estadio'], ['Biblioteca', 'Librería'], ['Cementerio', 'Museo'],
-  ]),
-  imp('Objetos de casa', '🏠', [
-    ['Refrigerador', 'Congelador'], ['Lavadora', 'Secadora'], ['Sofá', 'Sillón'],
-    ['Espejo', 'Ventana'], ['Licuadora', 'Batidora'], ['Ventilador', 'Aire acondicionado'],
-    ['Cama', 'Hamaca'], ['Escoba', 'Trapeador'], ['Televisión', 'Computadora'],
-    ['Regadera', 'Tina'], ['Estufa', 'Horno'], ['Reloj', 'Despertador'],
-  ]),
-  imp('Navidad', '🎄', [
-    ['Árbol de Navidad', 'Nacimiento'], ['Piñata', 'Posada'], ['Santa Claus', 'Reyes Magos'],
-    ['Ponche', 'Champurrado'], ['Villancicos', 'Pastorela'], ['Esferas', 'Luces navideñas'],
-    ['Regalos', 'Intercambio'], ['Cena navideña', 'Recalentado'], ['Reno', 'Camello'],
-    ['Nochebuena', 'Año Nuevo'], ['Buñuelos', 'Rosca de Reyes'], ['Calcetín navideño', 'Corona navideña'],
-  ]),
-  imp('Deportes', '⚽', [
-    ['Fútbol', 'Fútbol americano'], ['Béisbol', 'Softbol'], ['Boxeo', 'Lucha libre'],
-    ['Ciclismo', 'Triatlón'], ['Natación', 'Clavados'], ['Básquetbol', 'Voleibol'],
-    ['Tenis', 'Pádel'], ['Correr maratón', 'Caminata'], ['Golf', 'Boliche'],
-    ['Patinaje', 'Esquí'], ['Surf', 'Buceo'], ['Karate', 'Taekwondo'],
-  ]),
-  imp('Profesiones', '👩‍⚕️', [
-    ['Doctor', 'Enfermero'], ['Maestro', 'Director de escuela'], ['Bombero', 'Policía'],
-    ['Chef', 'Mesero'], ['Psicólogo', 'Psiquiatra'], ['Mecánico', 'Electricista'],
-    ['Panadero', 'Repostero'], ['Piloto', 'Chofer'], ['Dentista', 'Veterinario'],
-    ['Arquitecto', 'Ingeniero'], ['Cantante', 'Actor'], ['Agricultor', 'Jardinero'],
-  ]),
-  imp('Transporte', '🚗', [
-    ['Avión', 'Helicóptero'], ['Tren', 'Metro'], ['Barco', 'Submarino'],
-    ['Bicicleta', 'Motocicleta'], ['Camión', 'Tráiler'], ['Taxi', 'Uber'],
-    ['Globo aerostático', 'Paracaídas'], ['Patineta', 'Patines'], ['Carreta', 'Carruaje'],
-    ['Ambulancia', 'Patrulla'], ['Tractor', 'Excavadora'], ['Lancha', 'Kayak'],
-  ]),
+  {
+    "categoria": "Comida mexicana",
+    "emoji": "🌮",
+    "palabras": [
+      {
+        "id": "imp-comida-mexicana-1",
+        "palabra": "Tacos al pastor",
+        "pista": "Tacos de suadero"
+      },
+      {
+        "id": "imp-comida-mexicana-2",
+        "palabra": "Pozole",
+        "pista": "Menudo"
+      },
+      {
+        "id": "imp-comida-mexicana-3",
+        "palabra": "Tamales",
+        "pista": "Coricos"
+      },
+      {
+        "id": "imp-comida-mexicana-4",
+        "palabra": "Chilaquiles",
+        "pista": "Enchiladas"
+      },
+      {
+        "id": "imp-comida-mexicana-5",
+        "palabra": "Elote",
+        "pista": "Esquite"
+      },
+      {
+        "id": "imp-comida-mexicana-6",
+        "palabra": "Coyotas",
+        "pista": "Empanadas"
+      },
+      {
+        "id": "imp-comida-mexicana-7",
+        "palabra": "Birria",
+        "pista": "Barbacoa"
+      },
+      {
+        "id": "imp-comida-mexicana-8",
+        "palabra": "Tostadas",
+        "pista": "Sopes"
+      },
+      {
+        "id": "imp-comida-mexicana-9",
+        "palabra": "Aguachile",
+        "pista": "Ceviche"
+      },
+      {
+        "id": "imp-comida-mexicana-10",
+        "palabra": "Churros",
+        "pista": "Buñuelos"
+      },
+      {
+        "id": "imp-comida-mexicana-11",
+        "palabra": "Guacamole",
+        "pista": "Salsa verde"
+      },
+      {
+        "id": "imp-comida-mexicana-12",
+        "palabra": "Quesadillas",
+        "pista": "Gorditas"
+      }
+    ]
+  },
+  {
+    "categoria": "Animales",
+    "emoji": "🦁",
+    "palabras": [
+      {
+        "id": "imp-animales-1",
+        "palabra": "Perro",
+        "pista": "Lobo"
+      },
+      {
+        "id": "imp-animales-2",
+        "palabra": "Gato",
+        "pista": "Tigre"
+      },
+      {
+        "id": "imp-animales-3",
+        "palabra": "Caballo",
+        "pista": "Burro"
+      },
+      {
+        "id": "imp-animales-4",
+        "palabra": "Elefante",
+        "pista": "Hipopótamo"
+      },
+      {
+        "id": "imp-animales-5",
+        "palabra": "Pingüino",
+        "pista": "Foca"
+      },
+      {
+        "id": "imp-animales-6",
+        "palabra": "Águila",
+        "pista": "Halcón"
+      },
+      {
+        "id": "imp-animales-7",
+        "palabra": "Tiburón",
+        "pista": "Delfín"
+      },
+      {
+        "id": "imp-animales-8",
+        "palabra": "Mariposa",
+        "pista": "Abeja"
+      },
+      {
+        "id": "imp-animales-9",
+        "palabra": "Oso",
+        "pista": "Panda"
+      },
+      {
+        "id": "imp-animales-10",
+        "palabra": "Canguro",
+        "pista": "Koala"
+      },
+      {
+        "id": "imp-animales-11",
+        "palabra": "Serpiente",
+        "pista": "Lagartija"
+      },
+      {
+        "id": "imp-animales-12",
+        "palabra": "Búho",
+        "pista": "Murciélago"
+      }
+    ]
+  },
+  {
+    "categoria": "Lugares",
+    "emoji": "📍",
+    "palabras": [
+      {
+        "id": "imp-lugares-1",
+        "palabra": "Playa",
+        "pista": "Alberca"
+      },
+      {
+        "id": "imp-lugares-2",
+        "palabra": "Mercado",
+        "pista": "Tianguis"
+      },
+      {
+        "id": "imp-lugares-3",
+        "palabra": "Escuela",
+        "pista": "Universidad"
+      },
+      {
+        "id": "imp-lugares-4",
+        "palabra": "Hospital",
+        "pista": "Farmacia"
+      },
+      {
+        "id": "imp-lugares-5",
+        "palabra": "Cine",
+        "pista": "Teatro"
+      },
+      {
+        "id": "imp-lugares-6",
+        "palabra": "Aeropuerto",
+        "pista": "Central de autobuses"
+      },
+      {
+        "id": "imp-lugares-7",
+        "palabra": "Iglesia",
+        "pista": "Catedral"
+      },
+      {
+        "id": "imp-lugares-8",
+        "palabra": "Parque",
+        "pista": "Zoológico"
+      },
+      {
+        "id": "imp-lugares-9",
+        "palabra": "Banco",
+        "pista": "Cajero automático"
+      },
+      {
+        "id": "imp-lugares-10",
+        "palabra": "Gimnasio",
+        "pista": "Estadio"
+      },
+      {
+        "id": "imp-lugares-11",
+        "palabra": "Biblioteca",
+        "pista": "Librería"
+      },
+      {
+        "id": "imp-lugares-12",
+        "palabra": "Cementerio",
+        "pista": "Museo"
+      }
+    ]
+  },
+  {
+    "categoria": "Objetos de casa",
+    "emoji": "🏠",
+    "palabras": [
+      {
+        "id": "imp-objetos-de-casa-1",
+        "palabra": "Refrigerador",
+        "pista": "Congelador"
+      },
+      {
+        "id": "imp-objetos-de-casa-2",
+        "palabra": "Lavadora",
+        "pista": "Secadora"
+      },
+      {
+        "id": "imp-objetos-de-casa-3",
+        "palabra": "Sofá",
+        "pista": "Sillón"
+      },
+      {
+        "id": "imp-objetos-de-casa-4",
+        "palabra": "Espejo",
+        "pista": "Ventana"
+      },
+      {
+        "id": "imp-objetos-de-casa-5",
+        "palabra": "Licuadora",
+        "pista": "Batidora"
+      },
+      {
+        "id": "imp-objetos-de-casa-6",
+        "palabra": "Ventilador",
+        "pista": "Aire acondicionado"
+      },
+      {
+        "id": "imp-objetos-de-casa-7",
+        "palabra": "Cama",
+        "pista": "Hamaca"
+      },
+      {
+        "id": "imp-objetos-de-casa-8",
+        "palabra": "Escoba",
+        "pista": "Trapeador"
+      },
+      {
+        "id": "imp-objetos-de-casa-9",
+        "palabra": "Televisión",
+        "pista": "Computadora"
+      },
+      {
+        "id": "imp-objetos-de-casa-10",
+        "palabra": "Regadera",
+        "pista": "Tina"
+      },
+      {
+        "id": "imp-objetos-de-casa-11",
+        "palabra": "Estufa",
+        "pista": "Horno"
+      },
+      {
+        "id": "imp-objetos-de-casa-12",
+        "palabra": "Reloj",
+        "pista": "Despertador"
+      }
+    ]
+  },
+  {
+    "categoria": "Navidad",
+    "emoji": "🎄",
+    "palabras": [
+      {
+        "id": "imp-navidad-1",
+        "palabra": "Árbol de Navidad",
+        "pista": "Nacimiento"
+      },
+      {
+        "id": "imp-navidad-2",
+        "palabra": "Piñata",
+        "pista": "Posada"
+      },
+      {
+        "id": "imp-navidad-3",
+        "palabra": "Santa Claus",
+        "pista": "Reyes Magos"
+      },
+      {
+        "id": "imp-navidad-4",
+        "palabra": "Ponche",
+        "pista": "Champurrado"
+      },
+      {
+        "id": "imp-navidad-5",
+        "palabra": "Villancicos",
+        "pista": "Pastorela"
+      },
+      {
+        "id": "imp-navidad-6",
+        "palabra": "Esferas",
+        "pista": "Luces navideñas"
+      },
+      {
+        "id": "imp-navidad-7",
+        "palabra": "Regalos",
+        "pista": "Intercambio"
+      },
+      {
+        "id": "imp-navidad-8",
+        "palabra": "Cena navideña",
+        "pista": "Recalentado"
+      },
+      {
+        "id": "imp-navidad-9",
+        "palabra": "Reno",
+        "pista": "Camello"
+      },
+      {
+        "id": "imp-navidad-10",
+        "palabra": "Nochebuena",
+        "pista": "Año Nuevo"
+      },
+      {
+        "id": "imp-navidad-11",
+        "palabra": "Buñuelos",
+        "pista": "Rosca de Reyes"
+      },
+      {
+        "id": "imp-navidad-12",
+        "palabra": "Calcetín navideño",
+        "pista": "Corona navideña"
+      }
+    ]
+  },
+  {
+    "categoria": "Deportes",
+    "emoji": "⚽",
+    "palabras": [
+      {
+        "id": "imp-deportes-1",
+        "palabra": "Fútbol",
+        "pista": "Fútbol americano"
+      },
+      {
+        "id": "imp-deportes-2",
+        "palabra": "Béisbol",
+        "pista": "Softbol"
+      },
+      {
+        "id": "imp-deportes-3",
+        "palabra": "Boxeo",
+        "pista": "Lucha libre"
+      },
+      {
+        "id": "imp-deportes-4",
+        "palabra": "Ciclismo",
+        "pista": "Triatlón"
+      },
+      {
+        "id": "imp-deportes-5",
+        "palabra": "Natación",
+        "pista": "Clavados"
+      },
+      {
+        "id": "imp-deportes-6",
+        "palabra": "Básquetbol",
+        "pista": "Voleibol"
+      },
+      {
+        "id": "imp-deportes-7",
+        "palabra": "Tenis",
+        "pista": "Pádel"
+      },
+      {
+        "id": "imp-deportes-8",
+        "palabra": "Correr maratón",
+        "pista": "Caminata"
+      },
+      {
+        "id": "imp-deportes-9",
+        "palabra": "Golf",
+        "pista": "Boliche"
+      },
+      {
+        "id": "imp-deportes-10",
+        "palabra": "Patinaje",
+        "pista": "Esquí"
+      },
+      {
+        "id": "imp-deportes-11",
+        "palabra": "Surf",
+        "pista": "Buceo"
+      },
+      {
+        "id": "imp-deportes-12",
+        "palabra": "Karate",
+        "pista": "Taekwondo"
+      }
+    ]
+  },
+  {
+    "categoria": "Profesiones",
+    "emoji": "👩‍⚕️",
+    "palabras": [
+      {
+        "id": "imp-profesiones-1",
+        "palabra": "Doctor",
+        "pista": "Enfermero"
+      },
+      {
+        "id": "imp-profesiones-2",
+        "palabra": "Maestro",
+        "pista": "Director de escuela"
+      },
+      {
+        "id": "imp-profesiones-3",
+        "palabra": "Bombero",
+        "pista": "Policía"
+      },
+      {
+        "id": "imp-profesiones-4",
+        "palabra": "Chef",
+        "pista": "Mesero"
+      },
+      {
+        "id": "imp-profesiones-5",
+        "palabra": "Psicólogo",
+        "pista": "Psiquiatra"
+      },
+      {
+        "id": "imp-profesiones-6",
+        "palabra": "Mecánico",
+        "pista": "Electricista"
+      },
+      {
+        "id": "imp-profesiones-7",
+        "palabra": "Panadero",
+        "pista": "Repostero"
+      },
+      {
+        "id": "imp-profesiones-8",
+        "palabra": "Piloto",
+        "pista": "Chofer"
+      },
+      {
+        "id": "imp-profesiones-9",
+        "palabra": "Dentista",
+        "pista": "Veterinario"
+      },
+      {
+        "id": "imp-profesiones-10",
+        "palabra": "Arquitecto",
+        "pista": "Ingeniero"
+      },
+      {
+        "id": "imp-profesiones-11",
+        "palabra": "Cantante",
+        "pista": "Actor"
+      },
+      {
+        "id": "imp-profesiones-12",
+        "palabra": "Agricultor",
+        "pista": "Jardinero"
+      }
+    ]
+  },
+  {
+    "categoria": "Transporte",
+    "emoji": "🚗",
+    "palabras": [
+      {
+        "id": "imp-transporte-1",
+        "palabra": "Avión",
+        "pista": "Helicóptero"
+      },
+      {
+        "id": "imp-transporte-2",
+        "palabra": "Tren",
+        "pista": "Metro"
+      },
+      {
+        "id": "imp-transporte-3",
+        "palabra": "Barco",
+        "pista": "Submarino"
+      },
+      {
+        "id": "imp-transporte-4",
+        "palabra": "Bicicleta",
+        "pista": "Motocicleta"
+      },
+      {
+        "id": "imp-transporte-5",
+        "palabra": "Camión",
+        "pista": "Tráiler"
+      },
+      {
+        "id": "imp-transporte-6",
+        "palabra": "Taxi",
+        "pista": "Uber"
+      },
+      {
+        "id": "imp-transporte-7",
+        "palabra": "Globo aerostático",
+        "pista": "Paracaídas"
+      },
+      {
+        "id": "imp-transporte-8",
+        "palabra": "Patineta",
+        "pista": "Patines"
+      },
+      {
+        "id": "imp-transporte-9",
+        "palabra": "Carreta",
+        "pista": "Carruaje"
+      },
+      {
+        "id": "imp-transporte-10",
+        "palabra": "Ambulancia",
+        "pista": "Patrulla"
+      },
+      {
+        "id": "imp-transporte-11",
+        "palabra": "Tractor",
+        "pista": "Excavadora"
+      },
+      {
+        "id": "imp-transporte-12",
+        "palabra": "Lancha",
+        "pista": "Kayak"
+      }
+    ]
+  },
+  {
+    "categoria": "Música y Cine",
+    "emoji": "🎬",
+    "palabras": [
+      {
+        "palabra": "Mariachi",
+        "pista": "Banda sinaloense"
+      },
+      {
+        "palabra": "Guitarra",
+        "pista": "Ukelele"
+      },
+      {
+        "palabra": "Karaoke",
+        "pista": "Concierto"
+      },
+      {
+        "palabra": "Palomitas",
+        "pista": "Nachos"
+      },
+      {
+        "palabra": "Telenovela",
+        "pista": "Serie"
+      },
+      {
+        "palabra": "Cine",
+        "pista": "Teatro"
+      },
+      {
+        "palabra": "Cumbia",
+        "pista": "Salsa"
+      },
+      {
+        "palabra": "Micrófono",
+        "pista": "Bocina"
+      },
+      {
+        "palabra": "Película de terror",
+        "pista": "Película de acción"
+      },
+      {
+        "palabra": "Piano",
+        "pista": "Acordeón"
+      },
+      {
+        "palabra": "Audífonos",
+        "pista": "Radio"
+      },
+      {
+        "palabra": "Batería",
+        "pista": "Tambor"
+      }
+    ]
+  },
+  {
+    "categoria": "Fiestas y Tradiciones",
+    "emoji": "🎉",
+    "palabras": [
+      {
+        "palabra": "Piñata",
+        "pista": "Globo"
+      },
+      {
+        "palabra": "Día de Muertos",
+        "pista": "Halloween"
+      },
+      {
+        "palabra": "Rosca de Reyes",
+        "pista": "Pastel"
+      },
+      {
+        "palabra": "Posada",
+        "pista": "Cumpleaños"
+      },
+      {
+        "palabra": "Lotería",
+        "pista": "Bingo"
+      },
+      {
+        "palabra": "Altar de muertos",
+        "pista": "Nacimiento"
+      },
+      {
+        "palabra": "Cempasúchil",
+        "pista": "Nochebuena"
+      },
+      {
+        "palabra": "Quinceañera",
+        "pista": "Boda"
+      },
+      {
+        "palabra": "Fuegos artificiales",
+        "pista": "Bengala"
+      },
+      {
+        "palabra": "Serenata",
+        "pista": "Mañanitas"
+      },
+      {
+        "palabra": "Confeti",
+        "pista": "Serpentina"
+      },
+      {
+        "palabra": "Brindis",
+        "pista": "Cena"
+      }
+    ]
+  }
 ];
