@@ -18,6 +18,17 @@ button, a {
   touch-action: manipulation;
 }
 
+/* Foco visible de alto contraste para navegación con teclado o control remoto */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 4px solid #FFD56B;
+  outline-offset: 3px;
+}
+
 /* Titulares enfatizados Material 3 Expressive: peso alto, tracking cerrado */
 .display {
   font-weight: 900;
@@ -34,6 +45,14 @@ button, a {
   font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 40;
   vertical-align: middle;
   user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Formas expresivas (cookie / blob) de la librería de formas de Google */
