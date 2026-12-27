@@ -3262,3 +3262,522 @@ export const mimica = [
     "categoria": "Navidad"
   }
 ];
+
+export const ahorcado = [
+  {
+    "id": "aho-1",
+    "palabra": "CHILAQUILES",
+    "categoria": "Comida mexicana"
+  },
+  {
+    "id": "aho-2",
+    "palabra": "GUACAMOLE",
+    "categoria": "Comida mexicana"
+  },
+  {
+    "id": "aho-3",
+    "palabra": "ENMOLADAS",
+    "categoria": "Comida mexicana"
+  },
+  {
+    "id": "aho-4",
+    "palabra": "QUESADILLA",
+    "categoria": "Comida mexicana"
+  },
+  {
+    "id": "aho-5",
+    "palabra": "POZOLE",
+    "categoria": "Comida mexicana"
+  },
+  {
+    "id": "aho-6",
+    "palabra": "TAMALES",
+    "categoria": "Comida mexicana"
+  },
+  {
+    "id": "aho-7",
+    "palabra": "TEJOCOTE",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "aho-8",
+    "palabra": "NOCHEBUENA",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "aho-9",
+    "palabra": "NACIMIENTO",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "aho-10",
+    "palabra": "VILLANCICO",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "aho-11",
+    "palabra": "POSADA",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "aho-12",
+    "palabra": "AGUINALDO",
+    "categoria": "Navidad"
+  },
+  {
+    "id": "aho-13",
+    "palabra": "MARIACHI",
+    "categoria": "Música"
+  },
+  {
+    "id": "aho-14",
+    "palabra": "ACORDEON",
+    "categoria": "Música"
+  },
+  {
+    "id": "aho-15",
+    "palabra": "GUITARRON",
+    "categoria": "Música"
+  },
+  {
+    "id": "aho-16",
+    "palabra": "SERENATA",
+    "categoria": "Música"
+  },
+  {
+    "id": "aho-17",
+    "palabra": "AJOLOTE",
+    "categoria": "Animales"
+  },
+  {
+    "id": "aho-18",
+    "palabra": "XOLOITZCUINTLE",
+    "categoria": "Animales"
+  },
+  {
+    "id": "aho-19",
+    "palabra": "COLIBRI",
+    "categoria": "Animales"
+  },
+  {
+    "id": "aho-20",
+    "palabra": "JAGUAR",
+    "categoria": "Animales"
+  },
+  {
+    "id": "aho-21",
+    "palabra": "CHAPULIN",
+    "categoria": "Animales"
+  },
+  {
+    "id": "aho-22",
+    "palabra": "XOCHIMILCO",
+    "categoria": "Lugares de México"
+  },
+  {
+    "id": "aho-23",
+    "palabra": "TEOTIHUACAN",
+    "categoria": "Lugares de México"
+  },
+  {
+    "id": "aho-24",
+    "palabra": "GUANAJUATO",
+    "categoria": "Lugares de México"
+  },
+  {
+    "id": "aho-25",
+    "palabra": "MAZATLAN",
+    "categoria": "Lugares de México"
+  },
+  {
+    "id": "aho-26",
+    "palabra": "OAXACA",
+    "categoria": "Lugares de México"
+  },
+  {
+    "id": "aho-27",
+    "palabra": "ACAPULCO",
+    "categoria": "Lugares de México"
+  },
+  {
+    "id": "aho-28",
+    "palabra": "MOLCAJETE",
+    "categoria": "Cocina"
+  },
+  {
+    "id": "aho-29",
+    "palabra": "TORTILLERO",
+    "categoria": "Cocina"
+  },
+  {
+    "id": "aho-30",
+    "palabra": "METATE",
+    "categoria": "Cocina"
+  },
+  {
+    "id": "aho-31",
+    "palabra": "COMAL",
+    "categoria": "Cocina"
+  },
+  {
+    "id": "aho-32",
+    "palabra": "LOTERIA",
+    "categoria": "Juegos"
+  },
+  {
+    "id": "aho-33",
+    "palabra": "BALERO",
+    "categoria": "Juegos"
+  },
+  {
+    "id": "aho-34",
+    "palabra": "TROMPO",
+    "categoria": "Juegos"
+  },
+  {
+    "id": "aho-35",
+    "palabra": "PIRINOLA",
+    "categoria": "Juegos"
+  },
+  {
+    "id": "aho-36",
+    "palabra": "CEMPASUCHIL",
+    "categoria": "Tradiciones"
+  },
+  {
+    "id": "aho-37",
+    "palabra": "CALAVERITA",
+    "categoria": "Tradiciones"
+  },
+  {
+    "id": "aho-38",
+    "palabra": "PIÑATA",
+    "categoria": "Tradiciones"
+  },
+  {
+    "id": "aho-39",
+    "palabra": "TRAJINERA",
+    "categoria": "Tradiciones"
+  },
+  {
+    "id": "aho-40",
+    "palabra": "LUCHADOR",
+    "categoria": "Cultura"
+  }
+];
+
+export const verdadMentira = [
+  {
+    "id": "vm-1",
+    "texto": "La flor de Nochebuena es originaria de México.",
+    "esVerdad": true,
+    "explicacion": "Su nombre en náhuatl es Cuetlaxóchitl y de México viajó a todo el mundo."
+  },
+  {
+    "id": "vm-2",
+    "texto": "El chocolate se inventó en Suiza hace 200 años.",
+    "esVerdad": false,
+    "explicacion": "El cacao se domesticó y preparó primero en Mesoamérica (México y Centroamérica)."
+  },
+  {
+    "id": "vm-3",
+    "texto": "México tiene el volcán más pequeño del mundo (Cuexcomate, en Puebla).",
+    "esVerdad": true,
+    "explicacion": "Mide solo 13 metros de altura, aunque técnicamente es un géiser inactivo."
+  },
+  {
+    "id": "vm-4",
+    "texto": "Los ajolotes pueden regenerar extremidades y partes de su corazón.",
+    "esVerdad": true,
+    "explicacion": "Son famosos mundialmente por su asombrosa capacidad regenerativa."
+  },
+  {
+    "id": "vm-5",
+    "texto": "La piñata tradicional de Navidad tiene 5 picos.",
+    "esVerdad": false,
+    "explicacion": "La tradicional tiene 7 picos que representan los 7 pecados capitales."
+  },
+  {
+    "id": "vm-6",
+    "texto": "El idioma español es el segundo idioma con más hablantes nativos del mundo.",
+    "esVerdad": true,
+    "explicacion": "Solo lo supera el chino mandarín en hablantes nativos."
+  },
+  {
+    "id": "vm-7",
+    "texto": "Los pulpos tienen tres corazones.",
+    "esVerdad": true,
+    "explicacion": "Dos bombean sangre a las branquias y uno al resto del cuerpo."
+  },
+  {
+    "id": "vm-8",
+    "texto": "La Gran Muralla China se puede ver a simple vista desde la Luna.",
+    "esVerdad": false,
+    "explicacion": "Es un mito muy famoso; los astronautas han confirmado que no se distingue desde la Luna."
+  },
+  {
+    "id": "vm-9",
+    "texto": "La televisión a color fue inventada por un ingeniero mexicano.",
+    "esVerdad": true,
+    "explicacion": "Guillermo González Camarena patentó su sistema tricromático en 1940."
+  },
+  {
+    "id": "vm-10",
+    "texto": "Las abejas tienen 5 ojos.",
+    "esVerdad": true,
+    "explicacion": "Dos ojos compuestos grandes y tres ojos simples pequeños en la parte superior."
+  },
+  {
+    "id": "vm-11",
+    "texto": "Los humanos solo usamos el 10% de nuestro cerebro.",
+    "esVerdad": false,
+    "explicacion": "Usamos prácticamente todo el cerebro a lo largo del día."
+  },
+  {
+    "id": "vm-12",
+    "texto": "El aguacate es botánicamente una fruta (una baya).",
+    "esVerdad": true,
+    "explicacion": "Aunque se usa en platillos salados, es una baya de una sola semilla."
+  },
+  {
+    "id": "vm-13",
+    "texto": "El chicle moderno nació de la resina del árbol de chicozapote en México.",
+    "esVerdad": true,
+    "explicacion": "Los mayas ya masticaban chicle hace siglos."
+  },
+  {
+    "id": "vm-14",
+    "texto": "Los camellos guardan agua líquida dentro de sus jorobas.",
+    "esVerdad": false,
+    "explicacion": "Sus jorobas almacenan grasa, no agua."
+  },
+  {
+    "id": "vm-15",
+    "texto": "Un día en Venus dura más que un año en Venus.",
+    "esVerdad": true,
+    "explicacion": "Venus tarda más en girar sobre su eje que en dar la vuelta al Sol."
+  },
+  {
+    "id": "vm-16",
+    "texto": "La Ciudad de México tiene más museos que casi cualquier otra ciudad del mundo.",
+    "esVerdad": true,
+    "explicacion": "Cuenta con más de 170 museos registrados."
+  },
+  {
+    "id": "vm-17",
+    "texto": "Los tiburones tienen huesos muy duros en toda su espalda.",
+    "esVerdad": false,
+    "explicacion": "Su esqueleto está hecho de cartílago, no de hueso."
+  },
+  {
+    "id": "vm-18",
+    "texto": "La miel natural prácticamente nunca se echa a perder.",
+    "esVerdad": true,
+    "explicacion": "Se ha encontrado miel comestible en tumbas egipcias de miles de años."
+  },
+  {
+    "id": "vm-19",
+    "texto": "El plátano es radiactivo en una cantidad diminuta e inofensiva.",
+    "esVerdad": true,
+    "explicacion": "Contiene potasio-40 natural, totalmente seguro para comer."
+  },
+  {
+    "id": "vm-20",
+    "texto": "Los toros se enfurecen específicamente por el color rojo.",
+    "esVerdad": false,
+    "explicacion": "Son daltónicos al rojo; reaccionan al movimiento de la capa."
+  },
+  {
+    "id": "vm-21",
+    "texto": "Chichén Itzá fue elegida una de las Nuevas 7 Maravillas del Mundo Moderno.",
+    "esVerdad": true,
+    "explicacion": "Fue nombrada en 2007."
+  },
+  {
+    "id": "vm-22",
+    "texto": "Los pingüinos viven de forma natural en el Polo Norte.",
+    "esVerdad": false,
+    "explicacion": "Los pingüinos viven en el hemisferio sur (Antártida, Sudamérica, etc.)."
+  },
+  {
+    "id": "vm-23",
+    "texto": "El corazón de una ballena azul es tan grande como un carro pequeño.",
+    "esVerdad": true,
+    "explicacion": "Puede pesar alrededor de 180 kg."
+  },
+  {
+    "id": "vm-24",
+    "texto": "El jitomate es originario de Italia.",
+    "esVerdad": false,
+    "explicacion": "Llegó a Europa desde América (su nombre viene del náhuatl xictomatl)."
+  },
+  {
+    "id": "vm-25",
+    "texto": "Las jirafas tienen el mismo número de vértebras en el cuello que los humanos.",
+    "esVerdad": true,
+    "explicacion": "Ambas especies tienen exactamente 7 vértebras cervicales."
+  },
+  {
+    "id": "vm-26",
+    "texto": "El sonido viaja más rápido en el agua que en el aire.",
+    "esVerdad": true,
+    "explicacion": "En el agua viaja más de 4 veces más rápido que en el aire."
+  },
+  {
+    "id": "vm-27",
+    "texto": "Napoleón Bonaparte era extremadamente bajito para su época.",
+    "esVerdad": false,
+    "explicacion": "Medía cerca de 1.69 m, una estatura promedio para Francia en ese siglo."
+  },
+  {
+    "id": "vm-28",
+    "texto": "Las mariposas monarca viajan desde Canadá hasta los bosques de Michoacán.",
+    "esVerdad": true,
+    "explicacion": "Recorren más de 4,000 kilómetros cada otoño."
+  },
+  {
+    "id": "vm-29",
+    "texto": "Los murciélagos son completamente ciegos.",
+    "esVerdad": false,
+    "explicacion": "Pueden ver, además de usar ecolocalización."
+  },
+  {
+    "id": "vm-30",
+    "texto": "En México existen más de 60 lenguas indígenas vivas.",
+    "esVerdad": true,
+    "explicacion": "Son 68 lenguas indígenas reconocidas con más de 360 variantes."
+  }
+];
+
+export const charadas = [
+  {
+    "categoria": "Comida Mexicana",
+    "emoji": "🌮",
+    "palabras": [
+      "Tacos al pastor",
+      "Pozole rojo",
+      "Chiles en nogada",
+      "Tamales oaxaqueños",
+      "Esquites con chile",
+      "Pan de muerto",
+      "Rosca de Reyes",
+      "Churros con cajeta",
+      "Quesadilla sin queso",
+      "Torta ahogada",
+      "Agua de horchata",
+      "Ponche navideño",
+      "Guacamole",
+      "Chilaquiles verdes",
+      "Enchiladas suizas",
+      "Molletes",
+      "Tostadas de tinga",
+      "Birria",
+      "Barbacoa",
+      "Gorditas de chicharrón"
+    ]
+  },
+  {
+    "categoria": "Famosos y TV de México",
+    "emoji": "📺",
+    "palabras": [
+      "El Chavo del 8",
+      "Don Ramón",
+      "Cantinflas",
+      "Juan Gabriel",
+      "Luis Miguel",
+      "Vicente Fernández",
+      "Chabelo",
+      "El Santo",
+      "Frida Kahlo",
+      "Chespirito",
+      "Eugenio Derbez",
+      "Guillermo del Toro",
+      "Selena",
+      "Pedro Infante",
+      "María Félix",
+      "La Chilindrina",
+      "El Chapulín Colorado",
+      "Bely y Beto",
+      "Peso Pluma",
+      "Chayanne"
+    ]
+  },
+  {
+    "categoria": "Tradiciones y Fiestas",
+    "emoji": "🎉",
+    "palabras": [
+      "Romper la piñata",
+      "Pedir posada",
+      "Comer 12 uvas",
+      "Altar de muertos",
+      "Lotería mexicana",
+      "Payaso de Rodeo",
+      "Quinceañera",
+      "Serenata con mariachi",
+      "Intercambio de regalos",
+      "Partir la rosca",
+      "Recalentado",
+      "Grito de Independencia",
+      "Poner el árbol de Navidad",
+      "Cantar Las Mañanitas",
+      "Hacer carne asada",
+      "Jugar trompo",
+      "Lucha libre",
+      "Bailar cumbia",
+      "Ir a los tacos",
+      "Nochebuena"
+    ]
+  },
+  {
+    "categoria": "Lugares de México",
+    "emoji": "🇲🇽",
+    "palabras": [
+      "Cancún",
+      "Chichén Itzá",
+      "Xochimilco",
+      "Teotihuacán",
+      "Acapulco",
+      "Mazatlán",
+      "Guadalajara",
+      "Monterrey",
+      "Oaxaca",
+      "Guanajuato",
+      "San Miguel de Allende",
+      "Puebla",
+      "Tijuana",
+      "Mérida",
+      "Veracruz",
+      "Ángel de la Independencia",
+      "Zócalo",
+      "Cañón del Sumidero",
+      "Los Cabos",
+      "Peña de Bernal"
+    ]
+  },
+  {
+    "categoria": "Dichos y Vida Diaria",
+    "emoji": "💬",
+    "palabras": [
+      "Ahorita vengo",
+      "Bote de crema con frijoles",
+      "La chancla voladora",
+      "Ponte suéter",
+      "El señor de los tamales",
+      "Comprar fierro viejo",
+      "El camión lleno",
+      "Quedarse sin saldo",
+      "Buscar el control de la TV",
+      "Hacer fila en el OXXO",
+      "Regatear en el tianguis",
+      "Echar chisme",
+      "Dormir en el sillón",
+      "Ponerle limón a todo",
+      "La tía de los buenos días",
+      "Llegar tarde",
+      "Pedir fiado",
+      "El panadero con el pan",
+      "Se fue la luz",
+      "Comer recalentado"
+    ]
+  }
+];

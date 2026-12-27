@@ -5,6 +5,7 @@ import {
   codigoAleatorio, codigoLibreAleatorio, listaJugadores, firebaseListo, expulsarJugador,
 } from '../lib/store.js';
 import { Marcador, btnPrimario, btnSecundario, Icono, BannerConexion, GuirnaldaNavidad } from '../lib/ui.jsx';
+import { Avatar } from '../lib/avatars.jsx';
 import { sonido } from '../lib/audio.js';
 import { obtenerApiKey, guardarApiKey, generarConGemini } from '../lib/gemini.js';
 import { PictionaryTV } from '../games/Pictionary.jsx';
@@ -15,6 +16,10 @@ import { ImpostorTV } from '../games/Impostor.jsx';
 import { BastaTV } from '../games/Basta.jsx';
 import { MimicaTV } from '../games/Mimica.jsx';
 import { VerdadesTV } from '../games/Verdades.jsx';
+import { AhorcadoTV } from '../games/Ahorcado.jsx';
+import { VerdadMentiraTV } from '../games/VerdadMentira.jsx';
+import { CharadasTV } from '../games/Charadas.jsx';
+import { UnoTV } from '../games/Uno.jsx';
 
 const JUEGOS = [
   { id: 'pictionary', nombre: 'Pictionary', icono: 'draw', emoji: '✏️' },
@@ -25,6 +30,10 @@ const JUEGOS = [
   { id: 'basta', nombre: '¡Basta!', icono: 'bolt', emoji: '⚡' },
   { id: 'mimica', nombre: 'Mímica', icono: 'accessibility_new', emoji: '🎭' },
   { id: 'verdades', nombre: '2 Verdades 1 Mentira', icono: 'psychology_alt', emoji: '🤥' },
+  { id: 'ahorcado', nombre: 'El Ahorcado', icono: 'spellcheck', emoji: '🪢' },
+  { id: 'verdadmentira', nombre: 'Verdad o Mentira', icono: 'swipe', emoji: '🃏' },
+  { id: 'charadas', nombre: 'Charadas México', icono: 'record_voice_over', emoji: '🤠' },
+  { id: 'uno', nombre: 'UNO Clásico', icono: 'style', emoji: '🔴' },
 ];
 
 function PanelGemini() {
@@ -94,6 +103,7 @@ export default function TV() {
   });
   const [sala, setSala] = useState(null);
   const [errorCarga, setErrorCarga] = useState('');
+  const [mostrarInfo, setMostrarInfo] = useState(false);
 
   useEffect(() => {
     let activo = true;
@@ -145,127 +155,188 @@ export default function TV() {
   }
 
   const jugadores = listaJugadores(sala);
+  const enJuego = sala.juego && sala.juego !== 'lobby';
   const cambiarJuego = async (juego) => {
     sonido('click');
+    setMostrarInfo(false);
     // Cambiar de juego NO borra jugadores ni el marcador acumulado.
     await actualizarSala(code, { juego, estado: juego === 'conocemos' ? { fase: 'enviar', enviadas: {} } : {} });
   };
 
+  const btnBar =
+    'min-h-[44px] px-4 py-1.5 rounded-full text-base sm:text-lg font-extrabold bg-m3-secondaryContainer text-m3-onSecondaryContainer shadow active:scale-95 transition whitespace-nowrap inline-flex items-center gap-1.5';
+
   return (
-    <div className="fondo-expresivo min-h-screen text-m3-onSurface p-4 sm:p-6">
-      <GuirnaldaNavidad />
+    <div className="fondo-expresivo min-h-[100dvh] lg:h-[100dvh] lg:overflow-hidden flex flex-col text-m3-onSurface p-3 sm:p-4">
+      {!enJuego && <GuirnaldaNavidad />}
       <BannerConexion />
       {!firebaseListo && (
-        <div className="bg-amber-400 text-slate-900 rounded-2xl p-4 text-xl font-bold mb-4">
-          ⚠️ Modo demostración local: aún no pegas tus credenciales de Firebase en
-          <code> src/firebase.js</code>, así que los celulares todavía no se pueden conectar.
-          Puedes probar abriendo <code>/#/join?room={code}</code> en otra pestaña de este navegador.
+        <div className="bg-amber-400 text-slate-900 rounded-xl px-4 py-2 text-base font-bold mb-2">
+          ⚠️ Modo demostración local: pega tus credenciales en <code>src/firebase.js</code>.
         </div>
       )}
 
-      <header className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h1 className="display text-3xl sm:text-5xl lg:text-6xl flex items-center gap-3">
-          <span className="shape-cookie bg-m3-primaryContainer text-m3-onPrimaryContainer w-14 h-14 sm:w-20 sm:h-20 grid place-items-center animate-floaty shrink-0">
-            <Icono nombre="casino" className="text-4xl sm:text-6xl" />
+      {/* Barra superior compacta para aprovechar al máximo TVs 16:9 (Google TV 55") */}
+      <header className="flex flex-wrap items-center justify-between gap-2 mb-2.5 shrink-0">
+        <div className="flex items-center gap-2.5">
+          <span className="shape-cookie bg-m3-primaryContainer text-m3-onPrimaryContainer w-11 h-11 grid place-items-center shrink-0">
+            <Icono nombre="casino" className="text-3xl" />
           </span>
-          <span>Noche Familiar <span className="text-m3-primary">TV</span> <span aria-hidden="true">🎄</span></span>
-        </h1>
-        <div className="flex flex-wrap gap-2">
-          <button className={btnSecundario} onClick={() => sonido('fanfarria')}>🔊 Probar sonido</button>
-          <button className={btnSecundario}
-            onClick={() => document.documentElement.requestFullscreen?.().catch(() => {})}>
-            ⛶ Pantalla completa
+          <h1 className="display text-2xl sm:text-3xl leading-none">
+            Noche Familiar <span className="text-m3-primary">TV</span> 🎄
+          </h1>
+          <span className="bg-m3-surfaceContainerHighest border border-m3-primary/50 text-m3-primary rounded-full px-3 py-1 text-base sm:text-lg font-black tracking-widest">
+            {code}
+          </span>
+          {enJuego && sala.modo === 'equipos' && (
+            <span className="hidden md:inline-flex items-center gap-2 bg-m3-surfaceContainerHigh rounded-full px-3 py-1 text-base font-extrabold">
+              <span className="text-blue-300">🔵 {sala.marcadorEquipos?.A || 0}</span>
+              <span className="opacity-40">|</span>
+              <span className="text-rose-300">🔴 {sala.marcadorEquipos?.B || 0}</span>
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {enJuego && (
+            <>
+              <button className={`${btnBar} !bg-m3-primary !text-m3-onPrimary`} onClick={() => cambiarJuego('lobby')}>
+                🎮 Juegos
+              </button>
+              <button className={btnBar} onClick={() => setMostrarInfo((v) => !v)}>
+                📱 QR y Marcador ({jugadores.length})
+              </button>
+            </>
+          )}
+          <button className={btnBar} onClick={() => sonido('fanfarria')} title="Probar sonido">🔊</button>
+          <button className={btnBar}
+            onClick={() => document.documentElement.requestFullscreen?.().catch(() => {})} title="Pantalla completa">
+            ⛶
           </button>
-          <a href={enlaceOtraFamilia} target="_blank" rel="noreferrer" className={`${btnSecundario} inline-flex items-center`}>
-            🎁 Invitar a otra familia
-          </a>
-          <button className={btnSecundario} onClick={async () => {
+          {!enJuego && (
+            <a href={enlaceOtraFamilia} target="_blank" rel="noreferrer" className={btnBar}>
+              🎁 Invitar familia
+            </a>
+          )}
+          <button className={btnBar} onClick={async () => {
             if (!window.confirm('¿Crear una sala nueva? Los jugadores tendrán que escanear el QR otra vez y el marcador empieza en cero.')) return;
             const nuevo = await codigoLibreAleatorio();
             localStorage.setItem('nftv-sala-tv', nuevo);
             setSala(null);
             setCode(nuevo);
           }}>
-            🆕 Sala nueva
+            🆕 Nueva
           </button>
         </div>
       </header>
 
-      <div className="grid lg:grid-cols-[320px_1fr] xl:grid-cols-[340px_1fr] gap-5 items-start">
-        <aside className="space-y-4 min-w-0">
-          <div className="bg-m3-onSurface text-m3-surface rounded-[28px] p-5 text-center shadow-xl border-2 border-m3-primary/40">
-            <p className="text-2xl font-bold">Escanea para unirte</p>
-            <div className="flex justify-center my-2">
-              <QRCodeSVG value={enlaceUnion} size={220} className="max-w-full h-auto" />
-            </div>
-            <p className="display text-5xl sm:text-6xl tracking-[0.22em]">{code}</p>
-            <a href={enlaceWhatsApp} target="_blank" rel="noreferrer"
-              className="block mt-3 bg-[#1FA855] text-white text-2xl font-extrabold rounded-full py-3 px-4 active:scale-95 transition">
-              💬 Compartir por WhatsApp
-            </a>
-          </div>
-
-          <div className="bg-m3-surfaceContainer rounded-[28px] p-5 border border-m3-outlineVariant/60">
-            <h3 className="headline text-2xl mb-3 flex items-center gap-2"><Icono nombre="group" className="text-3xl text-m3-primary" /> Jugadores ({jugadores.length})</h3>
-            <ul className="text-xl space-y-2 mb-3">
-              {jugadores.map((j) => (
-                <li key={j.id} className="flex items-center justify-between gap-2 bg-m3-surfaceContainerHigh rounded-full pl-4 pr-2 py-1.5">
-                  <span className="truncate">
-                    {sala.modo === 'equipos' ? (j.equipo === 'A' ? '🔵' : '🔴') : '⭐'} {j.nombre}
-                  </span>
-                  <button
-                    type="button"
-                    title={`Quitar a ${j.nombre}`}
-                    aria-label={`Quitar a ${j.nombre} de la sala`}
-                    onClick={() => {
-                      if (window.confirm(`¿Quitar a ${j.nombre} de la sala?`)) {
-                        expulsarJugador(code, j.id);
-                      }
-                    }}
-                    className="min-w-[40px] min-h-[40px] rounded-full bg-red-900/60 hover:bg-red-700 text-red-100 text-lg font-black grid place-items-center transition active:scale-95"
-                  >
-                    ✕
-                  </button>
-                </li>
-              ))}
-              {!jugadores.length && <li className="text-m3-onSurfaceVariant">Nadie todavía. ¡Escaneen el QR!</li>}
-            </ul>
-            <button className={`${btnSecundario} w-full !text-xl`}
-              onClick={() => actualizarSala(code, {
-                modo: sala.modo === 'equipos' ? 'todos' : 'equipos',
-              })}>
-              Modo: {sala.modo === 'equipos' ? '🔵🔴 Equipos A y B' : '⭐ Todos contra Todos'}
-            </button>
-          </div>
-
-          <Marcador sala={sala} />
-        </aside>
-
-        <main className="min-w-0">
-          <nav className="flex flex-wrap gap-2.5 mb-5" aria-label="Selector de juegos">
-            {JUEGOS.map((j) => (
-              <button key={j.id} onClick={() => cambiarJuego(j.id)}
-                className={`min-h-[68px] rounded-full text-xl sm:text-2xl font-extrabold tracking-tight px-5 sm:px-6 py-3 shadow-lg active:scale-95 hover:scale-[1.03] transition-transform duration-300 [transition-timing-function:cubic-bezier(.34,1.56,.64,1)] touch-manipulation flex items-center gap-2 ${
-                  sala.juego === j.id
-                    ? 'bg-m3-primary text-m3-onPrimary'
-                    : 'bg-m3-surfaceContainerHigh text-m3-onSurface border border-m3-outlineVariant/50'}`}>
-                <Icono nombre={j.icono} className="text-3xl sm:text-4xl" />
-                {j.emoji} {j.nombre}
-              </button>
-            ))}
-          </nav>
-
-          <section className="bg-m3-surfaceContainer/85 backdrop-blur rounded-[32px] p-4 sm:p-7 min-h-[420px] shadow-xl border border-m3-outlineVariant/50 overflow-hidden">
-            {sala.juego === 'lobby' && (
-              <div className="text-center py-8 sm:py-10">
-                <div className="shape-blob bg-m3-primaryContainer w-36 h-36 mx-auto grid place-items-center text-7xl mb-5 animate-floaty">🎄</div>
-                <h2 className="display text-4xl sm:text-6xl mb-3">¡Felices Fiestas en Noche Familiar!</h2>
-                <p className="text-2xl sm:text-3xl text-m3-onSurfaceVariant max-w-3xl mx-auto">
-                  Escaneen el código QR con su celular, escriban su nombre,
-                  elijan equipo y la TV elige el primer juego. Sin instalar nada.
-                </p>
+      {/* Modal flotante de QR + Marcador cuando se está dentro de un juego */}
+      {enJuego && mostrarInfo && (
+        <div className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm grid place-items-center p-4" onClick={() => setMostrarInfo(false)}>
+          <div className="bg-m3-surfaceContainer border-2 border-m3-primary/50 rounded-[28px] p-5 max-w-3xl w-full grid sm:grid-cols-2 gap-4 items-start" onClick={(e) => e.stopPropagation()}>
+            <div className="bg-m3-onSurface text-m3-surface rounded-[22px] p-4 text-center">
+              <p className="text-xl font-bold">Escanea para unirte</p>
+              <div className="flex justify-center my-2">
+                <QRCodeSVG value={enlaceUnion} size={180} />
               </div>
-            )}
+              <p className="display text-5xl tracking-[0.2em]">{code}</p>
+              <a href={enlaceWhatsApp} target="_blank" rel="noreferrer"
+                className="block mt-2 bg-[#1FA855] text-white text-lg font-extrabold rounded-full py-2 px-3">
+                💬 Compartir por WhatsApp
+              </a>
+            </div>
+            <div className="space-y-3">
+              <Marcador sala={sala} compacto />
+              <button className={`${btnPrimario} w-full !min-h-[52px] !text-xl`} onClick={() => setMostrarInfo(false)}>
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Vista LOBBY: encaja completa en 16:9 sin scroll */}
+      {!enJuego ? (
+        <div className="flex-1 min-h-0 grid lg:grid-cols-[290px_1fr] gap-4 items-stretch">
+          <aside className="flex flex-col gap-3 min-w-0 min-h-0 overflow-y-auto pr-1">
+            <div className="bg-m3-onSurface text-m3-surface rounded-[24px] p-3.5 text-center shadow-xl border-2 border-m3-primary/40 shrink-0">
+              <p className="text-lg font-bold">Escanea para unirte</p>
+              <div className="flex justify-center my-1.5">
+                <QRCodeSVG value={enlaceUnion} size={156} className="max-w-full h-auto" />
+              </div>
+              <p className="display text-4xl tracking-[0.22em]">{code}</p>
+              <a href={enlaceWhatsApp} target="_blank" rel="noreferrer"
+                className="block mt-2 bg-[#1FA855] text-white text-base font-extrabold rounded-full py-2 px-3 active:scale-95 transition">
+                💬 Compartir por WhatsApp
+              </a>
+            </div>
+
+            <div className="bg-m3-surfaceContainer rounded-[24px] p-3.5 border border-m3-outlineVariant/60 shrink-0">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="headline text-lg flex items-center gap-1.5">
+                  <Icono nombre="group" className="text-2xl text-m3-primary" /> Jugadores ({jugadores.length})
+                </h3>
+                <button className="text-xs font-extrabold bg-m3-secondaryContainer text-m3-onSecondaryContainer rounded-full px-2.5 py-1"
+                  onClick={() => actualizarSala(code, { modo: sala.modo === 'equipos' ? 'todos' : 'equipos' })}>
+                  {sala.modo === 'equipos' ? '🔵🔴 Equipos' : '⭐ Todos'}
+                </button>
+              </div>
+              <ul className="text-base space-y-1.5 max-h-36 overflow-y-auto">
+                {jugadores.map((j) => (
+                  <li key={j.id} className="flex items-center justify-between gap-2 bg-m3-surfaceContainerHigh rounded-full pl-2 pr-1.5 py-1">
+                    <span className="flex items-center gap-2 truncate">
+                      {j.avatar && <Avatar id={j.avatar} size={26} />}
+                      <span className="truncate">
+                        {sala.modo === 'equipos' ? (j.equipo === 'A' ? '🔵' : '🔴') : '⭐'} {j.nombre}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      title={`Quitar a ${j.nombre}`}
+                      aria-label={`Quitar a ${j.nombre} de la sala`}
+                      onClick={() => {
+                        if (window.confirm(`¿Quitar a ${j.nombre} de la sala?`)) {
+                          expulsarJugador(code, j.id);
+                        }
+                      }}
+                      className="w-7 h-7 rounded-full bg-red-900/60 hover:bg-red-700 text-red-100 text-xs font-black grid place-items-center shrink-0"
+                    >
+                      ✕
+                    </button>
+                  </li>
+                ))}
+                {!jugadores.length && <li className="text-m3-onSurfaceVariant text-sm">Nadie todavía. ¡Escaneen el QR!</li>}
+              </ul>
+            </div>
+
+            <Marcador sala={sala} compacto />
+          </aside>
+
+          <main className="min-w-0 min-h-0 flex flex-col justify-between bg-m3-surfaceContainer/85 backdrop-blur rounded-[28px] p-4 sm:p-5 shadow-xl border border-m3-outlineVariant/50 overflow-y-auto">
+            <div>
+              <h2 className="display text-3xl sm:text-4xl mb-1 text-center">🎄 Elige un juego para empezar</h2>
+              <p className="text-lg text-m3-onSurfaceVariant text-center mb-4">
+                Todos los juegos funcionan en pareja o en familia. El marcador acumulado se conserva al cambiar.
+              </p>
+              <nav className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5" aria-label="Selector de juegos">
+                {JUEGOS.map((j) => (
+                  <button key={j.id} onClick={() => cambiarJuego(j.id)}
+                    className="min-h-[78px] rounded-[22px] text-lg sm:text-xl font-extrabold tracking-tight px-4 py-3 shadow-lg active:scale-95 hover:scale-[1.02] transition-transform bg-m3-surfaceContainerHigh hover:bg-m3-primaryContainer text-m3-onSurface border-2 border-m3-outlineVariant/60 hover:border-m3-primary flex flex-col items-center justify-center gap-1 text-center">
+                    <span className="text-3xl leading-none">{j.emoji}</span>
+                    <span className="leading-tight">{j.nombre}</span>
+                  </button>
+                ))}
+              </nav>
+            </div>
+            <div className="text-center mt-3">
+              <PanelGemini />
+            </div>
+          </main>
+        </div>
+      ) : (
+        /* Vista JUEGO ACTIVO: pantalla completa 16:9 sin scroll */
+        <main className="flex-1 min-h-0 flex flex-col">
+          <section className="flex-1 min-h-0 bg-m3-surfaceContainer/85 backdrop-blur rounded-[28px] p-3 sm:p-5 shadow-xl border border-m3-outlineVariant/50 overflow-y-auto flex flex-col justify-center">
             {sala.juego === 'pictionary' && <PictionaryTV code={code} sala={sala} />}
             {sala.juego === 'conocemos' && <ConocemosTV code={code} sala={sala} />}
             {sala.juego === 'millonario' && <MillonarioTV code={code} sala={sala} />}
@@ -274,13 +345,13 @@ export default function TV() {
             {sala.juego === 'basta' && <BastaTV code={code} sala={sala} />}
             {sala.juego === 'mimica' && <MimicaTV code={code} sala={sala} />}
             {sala.juego === 'verdades' && <VerdadesTV code={code} sala={sala} />}
+            {sala.juego === 'ahorcado' && <AhorcadoTV code={code} sala={sala} />}
+            {sala.juego === 'verdadmentira' && <VerdadMentiraTV code={code} sala={sala} />}
+            {sala.juego === 'charadas' && <CharadasTV code={code} sala={sala} />}
+            {sala.juego === 'uno' && <UnoTV code={code} sala={sala} />}
           </section>
-
-          <div className="text-center mt-5">
-            <PanelGemini />
-          </div>
         </main>
-      </div>
+      )}
     </div>
   );
 }

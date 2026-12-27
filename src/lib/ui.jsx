@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { suscribirConexion } from './store.js';
+import { Avatar } from './avatars.jsx';
 
 // Botones Material 3 Expressive: pill, contenedor tonal, rebote al tocar.
 export const btn =
@@ -59,36 +60,39 @@ export function BannerConexion() {
   );
 }
 
-export function Marcador({ sala }) {
+export function Marcador({ sala, compacto = false }) {
   const jugadores = Object.entries(sala.jugadores || {})
     .map(([id, j]) => ({ id, ...j }))
     .sort((a, b) => (b.puntos || 0) - (a.puntos || 0));
   return (
-    <div className="bg-m3-surfaceContainer rounded-[28px] p-5 text-m3-onSurface w-full">
-      <h3 className="headline text-2xl mb-3 flex items-center gap-2">
-        <Icono nombre="emoji_events" className="text-3xl text-amber-300" /> Marcador acumulado
+    <div className={`bg-m3-surfaceContainer rounded-[24px] text-m3-onSurface w-full ${compacto ? 'p-3' : 'p-5'}`}>
+      <h3 className={`headline flex items-center gap-2 ${compacto ? 'text-lg mb-2' : 'text-2xl mb-3'}`}>
+        <Icono nombre="emoji_events" className={compacto ? 'text-2xl text-amber-300' : 'text-3xl text-amber-300'} /> Marcador acumulado
       </h3>
       {sala.modo === 'equipos' && (
-        <div className="grid grid-cols-2 gap-3 mb-4 text-center">
-          <div className="bg-[#0B57D0] rounded-[24px] py-3 px-2">
-            <div className="text-lg font-bold text-blue-100">Equipo A</div>
-            <div className="display text-5xl text-white">{sala.marcadorEquipos?.A || 0}</div>
+        <div className={`grid grid-cols-2 gap-2 text-center ${compacto ? 'mb-2' : 'mb-4'}`}>
+          <div className={`bg-[#0B57D0] rounded-[18px] ${compacto ? 'py-1.5 px-2' : 'py-3 px-2'}`}>
+            <div className={compacto ? 'text-sm font-bold text-blue-100' : 'text-lg font-bold text-blue-100'}>Equipo A</div>
+            <div className={`display text-white ${compacto ? 'text-3xl' : 'text-5xl'}`}>{sala.marcadorEquipos?.A || 0}</div>
           </div>
-          <div className="bg-[#C5221F] rounded-[24px] py-3 px-2">
-            <div className="text-lg font-bold text-rose-100">Equipo B</div>
-            <div className="display text-5xl text-white">{sala.marcadorEquipos?.B || 0}</div>
+          <div className={`bg-[#C5221F] rounded-[18px] ${compacto ? 'py-1.5 px-2' : 'py-3 px-2'}`}>
+            <div className={compacto ? 'text-sm font-bold text-rose-100' : 'text-lg font-bold text-rose-100'}>Equipo B</div>
+            <div className={`display text-white ${compacto ? 'text-3xl' : 'text-5xl'}`}>{sala.marcadorEquipos?.B || 0}</div>
           </div>
         </div>
       )}
-      <ul className="space-y-1.5 text-xl">
+      <ul className={compacto ? 'space-y-1 text-base' : 'space-y-1.5 text-xl'}>
         {jugadores.map((j, i) => (
           <li key={j.id}
-            className={`flex justify-between items-center gap-2 rounded-full px-4 py-1.5 ${
+            className={`flex justify-between items-center gap-2 rounded-full px-3 py-1 ${
               i === 0 && (j.puntos || 0) > 0 ? 'bg-m3-primaryContainer text-m3-onPrimaryContainer font-bold' : 'bg-m3-surfaceContainerHigh'}`}>
-            <span className="truncate">
-              {i === 0 && (j.puntos || 0) > 0 ? '👑 ' : ''}
-              {sala.modo === 'equipos' ? (j.equipo === 'A' ? '🔵 ' : '🔴 ') : ''}
-              {j.nombre}
+            <span className="flex items-center gap-2 truncate">
+              {j.avatar && <Avatar id={j.avatar} size={compacto ? 26 : 32} />}
+              <span className="truncate">
+                {i === 0 && (j.puntos || 0) > 0 ? '👑 ' : ''}
+                {sala.modo === 'equipos' ? (j.equipo === 'A' ? '🔵 ' : '🔴 ') : ''}
+                {j.nombre}
+              </span>
             </span>
             <span className="font-extrabold whitespace-nowrap">{j.puntos || 0} pts</span>
           </li>
